@@ -10,7 +10,9 @@ export function AdminOverduePage() {
         title="System Overdue Monitor"
         subtitle="Track all overdue copies across departments."
       />
-      <BookStockTable />
+      <div data-aos="fade-up" data-aos-delay={200}>
+        <BookStockTable />
+      </div>
     </div>
   );
 }

@@ -13,7 +13,9 @@ export function StudentFinesPage() {
         title="Fine & Late Fee Ledger"
         subtitle="Automated fine calculations (Late Days x Fine Per Day). Pay in person at the library desk."
       />
-      <StudentFinesTable fines={fines} />
+      <div data-aos="fade-up" data-aos-delay={200}>
+        <StudentFinesTable fines={fines} />
+      </div>
     </div>
   );
 }

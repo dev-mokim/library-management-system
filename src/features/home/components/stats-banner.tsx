@@ -25,8 +25,8 @@ export function StatsBanner() {
             </p>
           </div>
           <StaggerContainer className="grid grid-cols-2">
-            {IMPACT_STATS.map((stat) => (
-              <StaggerItem key={stat.label}>
+            {IMPACT_STATS.map((stat, index) => (
+              <StaggerItem key={stat.label} delay={(index % 3) * 100}>
                 <div className="border-b border-r border-base/10 p-5 sm:p-7">
                   <stat.icon className="h-5 w-5 text-accent" />
                   <p className="mt-4 font-serif text-2xl font-bold text-base/100 sm:text-3xl">

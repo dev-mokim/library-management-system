@@ -24,7 +24,11 @@ export function BookFilters({
   onAvailableOnlyChange,
 }: BookFiltersProps) {
   return (
-    <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <div
+      data-aos="fade-up"
+      data-aos-delay={100}
+      className="mt-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
+    >
       <div className="relative flex-1 max-w-md">
         <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
         <Input

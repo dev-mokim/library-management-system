@@ -10,7 +10,9 @@ export function AdminFinesReportPage() {
         title="Fine Collection Report"
         subtitle="Summary of collected and pending late return fines."
       />
-      <BookStockTable />
+      <div data-aos="fade-up" data-aos-delay={200}>
+        <BookStockTable />
+      </div>
     </div>
   );
 }

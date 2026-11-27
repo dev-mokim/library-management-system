@@ -23,7 +23,11 @@ export function BorrowActionPanel({
   onCopyIsbn,
 }: BorrowActionPanelProps) {
   return (
-    <div className="mt-8 rounded-2xl border border-base-border bg-base-surface p-5 sm:p-6">
+    <div
+      data-aos="fade-up"
+      data-aos-delay={200}
+      className="mt-8 rounded-2xl border border-base-border bg-base-surface p-5 sm:p-6"
+    >
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">

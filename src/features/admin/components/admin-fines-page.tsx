@@ -10,7 +10,9 @@ export function AdminFinesPage() {
         title="Institutional Fine Ledger"
         subtitle="Audit paid and unpaid late-return fines."
       />
-      <BookStockTable />
+      <div data-aos="fade-up" data-aos-delay={200}>
+        <BookStockTable />
+      </div>
     </div>
   );
 }

@@ -13,7 +13,9 @@ export function StudentProfilePage() {
         title="Profile & Notifications"
         subtitle="Your student roll details and recent library alerts."
       />
-      <StudentNotifications notifications={notifications} />
+      <div data-aos="fade-up" data-aos-delay={200}>
+        <StudentNotifications notifications={notifications} />
+      </div>
     </div>
   );
 }

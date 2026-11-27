@@ -87,7 +87,11 @@ export function BookDetailPage() {
         : "Request to Borrow Book";
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div
+      data-aos="fade-up"
+      data-aos-delay={0}
+      className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8"
+    >
       <BookBreadcrumbs categoryName={book.category.name} title={book.title} />
 
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
@@ -99,7 +103,7 @@ export function BookDetailPage() {
         />
 
         <div className="min-w-0 lg:col-span-7">
-          <div className="animate-in fade-in duration-500">
+          <div data-aos="fade-up" data-aos-delay={100}>
             <div className="flex flex-wrap items-center gap-2.5">
               <StatusBadge
                 status={book.category.name}

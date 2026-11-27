@@ -10,7 +10,9 @@ export function AdminBorrowsPage() {
         title="Master Borrowing Ledger"
         subtitle="Complete institutional record of all borrow requests, issues, and returns."
       />
-      <BookStockTable />
+      <div data-aos="fade-up" data-aos-delay={200}>
+        <BookStockTable />
+      </div>
     </div>
   );
 }

@@ -38,7 +38,11 @@ export function BookCatalogPage() {
       {isLoading ? (
         <p className="mt-10 text-sm text-ink-muted">Loading catalog...</p>
       ) : books.length === 0 ? (
-        <div className="mt-12 rounded-xl border border-base-border bg-base-surface p-10 text-center">
+        <div
+          data-aos="fade-up"
+          data-aos-delay={100}
+          className="mt-12 rounded-xl border border-base-border bg-base-surface p-10 text-center"
+        >
           <p className="font-serif text-xl font-semibold text-ink">
             No matching books found
           </p>
@@ -48,8 +52,15 @@ export function BookCatalogPage() {
         </div>
       ) : (
         <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
-          {books.map((book, idx) => (
-            <BookCard key={book._id} book={book} index={idx} />
+          {books.map((book, index) => (
+            <div
+              key={book._id}
+              data-aos="fade-up"
+              data-aos-delay={(index % 3) * 100}
+              className="h-full"
+            >
+              <BookCard book={book} index={index} />
+            </div>
           ))}
         </div>
       )}

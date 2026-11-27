@@ -13,7 +13,9 @@ export function StudentHistoryPage() {
         title="Borrowing History"
         subtitle="Complete archive of your returned library books."
       />
-      <StudentBorrowsTable borrows={borrows} />
+      <div data-aos="fade-up" data-aos-delay={200}>
+        <StudentBorrowsTable borrows={borrows} />
+      </div>
     </div>
   );
 }

@@ -47,7 +47,7 @@ export function RegisterForm() {
       title="Register Account"
       description="Dinajpur Govt Polytechnic Institute Library Portal"
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
+      <form data-aos="fade-up" data-aos-delay={100} onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
         <FormField label="Full Name" error={errors.name?.message}>
           {({ className }) => (
             <Input
@@ -58,7 +58,7 @@ export function RegisterForm() {
           )}
         </FormField>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div data-aos="fade-up" data-aos-delay={200} className="grid grid-cols-2 gap-3">
           <FormField label="Board Roll" error={errors.studentId?.message}>
             {({ className }) => (
               <Input {...register("studentId")} placeholder="802810" className={className} />

@@ -35,6 +35,7 @@ interface DataTableProps<T> {
   bodyClassName?: string;
   rowClassName?: string;
   cellClassName?: string;
+  delay?: number;
 }
 
 export function DataTable<T>({
@@ -50,9 +51,12 @@ export function DataTable<T>({
   bodyClassName,
   rowClassName,
   cellClassName,
+  delay = 0,
 }: DataTableProps<T>) {
   return (
     <div
+      data-aos="fade-up"
+      data-aos-delay={delay}
       className={cn(
         "overflow-hidden rounded-xl border border-base-border bg-base-surface",
         containerClassName

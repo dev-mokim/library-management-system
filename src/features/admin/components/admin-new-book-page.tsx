@@ -10,7 +10,9 @@ export function AdminNewBookPage() {
         title="Catalog New Book"
         subtitle="Register a new book with ISBN, shelf number, category, and total copies."
       />
-      <BookStockTable />
+      <div data-aos="fade-up" data-aos-delay={200}>
+        <BookStockTable />
+      </div>
     </div>
   );
 }

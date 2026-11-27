@@ -7,8 +7,16 @@ import { Button } from "@/components/ui/button";
 
 export function BookNotFound() {
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-xl rounded-3xl border border-base-border bg-base-surface p-8 text-center shadow-lg animate-in fade-in duration-500 sm:p-10">
+    <div
+      data-aos="fade-up"
+      data-aos-delay={0}
+      className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
+    >
+      <div
+        data-aos="fade-up"
+        data-aos-delay={100}
+        className="mx-auto max-w-xl rounded-3xl border border-base-border bg-base-surface p-8 text-center shadow-lg sm:p-10"
+      >
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary">
           <BookOpen className="h-5 w-5" />
         </div>

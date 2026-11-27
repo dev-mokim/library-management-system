@@ -13,6 +13,7 @@ interface PageHeaderProps {
   titleClassName?: string;
   subtitleClassName?: string;
   actionsClassName?: string;
+  delay?: number;
 }
 
 export function PageHeader({
@@ -27,12 +28,13 @@ export function PageHeader({
   titleClassName,
   subtitleClassName,
   actionsClassName,
+  delay = 0,
 }: PageHeaderProps) {
   const subtitleText = subtitle ?? description;
   const actionContent = action ?? actions;
 
   return (
-    <div className={className}>
+    <div data-aos="fade-up" data-aos-delay={delay} className={className}>
       <div>
         {eyebrow ? (
           <p className={cn("text-xs font-semibold uppercase tracking-[0.18em] text-primary", eyebrowClassName)}>

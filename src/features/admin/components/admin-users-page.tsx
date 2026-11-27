@@ -10,7 +10,9 @@ export function AdminUsersPage() {
         title="User & Role Management"
         subtitle="Manage Student, Librarian, and Administrator accounts and active permissions."
       />
-      <UsersTable />
+      <div data-aos="fade-up" data-aos-delay={200}>
+        <UsersTable />
+      </div>
     </div>
   );
 }

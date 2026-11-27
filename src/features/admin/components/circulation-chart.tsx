@@ -21,7 +21,7 @@ const MONTHLY_STATS = [
 
 export function CirculationChart() {
   return (
-    <div className="rounded-xl border border-base-border bg-base-surface p-6">
+    <div data-aos="fade-up" data-aos-delay={200} className="rounded-xl border border-base-border bg-base-surface p-6">
       <div className="mb-4 flex items-center justify-between">
         <div>
           <h2 className="font-serif text-lg font-bold text-ink">

@@ -18,8 +18,13 @@ export function AdminDashboardPage() {
           { label: "Active Students", value: "318" },
           { label: "Issued Copies", value: "41" },
           { label: "Unpaid Fines", value: "BDT 340" },
-        ].map((stat) => (
-          <StatCard key={stat.label} label={stat.label} value={stat.value} />
+        ].map((stat, index) => (
+          <StatCard
+            key={stat.label}
+            label={stat.label}
+            value={stat.value}
+            delay={(index % 3) * 100}
+          />
         ))}
       </div>
 

@@ -10,7 +10,9 @@ export function AdminBooksPage() {
         title="Manage Library Books"
         subtitle="Add, edit, or archive books and manage shelf copy counts."
       />
-      <BookStockTable />
+      <div data-aos="fade-up" data-aos-delay={200}>
+        <BookStockTable />
+      </div>
     </div>
   );
 }

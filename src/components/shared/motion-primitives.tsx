@@ -1,98 +1,31 @@
-"use client";
+import type { HTMLAttributes, ReactNode } from "react";
 
-import { motion, type HTMLMotionProps } from "framer-motion";
-import type { ReactNode } from "react";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
-const Y_OFFSET = 36;
-const DURATION = 0.65;
-
-type ScrollRevealProps = HTMLMotionProps<"div"> & {
+type AosRevealProps = HTMLAttributes<HTMLDivElement> & {
   children: ReactNode;
   delay?: number;
-  yOffset?: number;
 };
 
-export function ScrollReveal({
-  children,
-  className,
-  delay = 0,
-  yOffset = Y_OFFSET,
-  ...props
-}: ScrollRevealProps) {
+function AosReveal({ children, className, delay = 0, ...props }: AosRevealProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: yOffset }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.15 }}
-      transition={{ duration: DURATION, delay, ease: EASE }}
+    <div
+      data-aos="fade-up"
+      data-aos-delay={delay}
       className={className}
       {...props}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
-type StaggerContainerProps = HTMLMotionProps<"div"> & {
-  children: ReactNode;
-  stagger?: number;
-  delay?: number;
-};
-
-export function StaggerContainer({
-  children,
-  className,
-  stagger = 0.08,
-  delay = 0,
-  ...props
-}: StaggerContainerProps) {
-  return (
-    <motion.div
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: false, amount: 0.1 }}
-      variants={{
-        hidden: {},
-        show: { transition: { staggerChildren: stagger, delayChildren: delay } },
-      }}
-      className={className}
-      {...props}
-    >
-      {children}
-    </motion.div>
-  );
+export function ScrollReveal(props: AosRevealProps) {
+  return <AosReveal {...props} />;
 }
 
-type StaggerItemProps = HTMLMotionProps<"div"> & {
-  children: ReactNode;
-  yOffset?: number;
-};
+export function StaggerContainer(props: AosRevealProps) {
+  return <AosReveal {...props} />;
+}
 
-export function StaggerItem({
-  children,
-  className,
-  yOffset = Y_OFFSET,
-  ...props
-}: StaggerItemProps) {
-  return (
-    <motion.div
-      variants={{
-        hidden: {
-          opacity: 0,
-          y: yOffset,
-          transition: { duration: DURATION, ease: EASE },
-        },
-        show: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: DURATION, ease: EASE },
-        },
-      }}
-      className={className}
-      {...props}
-    >
-      {children}
-    </motion.div>
-  );
+export function StaggerItem(props: AosRevealProps) {
+  return <AosReveal {...props} />;
 }

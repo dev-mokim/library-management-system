@@ -20,28 +20,34 @@ export function CategoriesPage() {
       />
 
       <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {categories.map((cat) => (
-          <Link
+        {categories.map((cat, index) => (
+          <div
             key={cat._id}
-            href={`/books?category=${cat.slug}`}
-            className="group flex flex-col justify-between rounded-xl border border-base-border bg-base-surface p-6 transition-all hover:-translate-y-1 hover:border-primary hover:shadow-md"
+            data-aos="fade-up"
+            data-aos-delay={(index % 3) * 100}
+            className="h-full"
           >
-            <div>
-              <div className="flex items-center justify-between">
-                <StatusBadge status={`${cat.bookCount} Books`} variant="available" />
-                <ArrowUpRight className="h-4 w-4 text-ink-muted group-hover:text-primary" />
+            <Link
+              href={`/books?category=${cat.slug}`}
+              className="group flex flex-col justify-between rounded-xl border border-base-border bg-base-surface p-6 transition-all hover:-translate-y-1 hover:border-primary hover:shadow-md"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <StatusBadge status={`${cat.bookCount} Books`} variant="available" />
+                  <ArrowUpRight className="h-4 w-4 text-ink-muted group-hover:text-primary" />
+                </div>
+                <h2 className="mt-4 font-serif text-xl font-bold text-ink group-hover:text-primary">
+                  {cat.name}
+                </h2>
+                <p className="mt-2 text-sm text-ink-muted leading-relaxed">
+                  {cat.description}
+                </p>
               </div>
-              <h2 className="mt-4 font-serif text-xl font-bold text-ink group-hover:text-primary">
-                {cat.name}
-              </h2>
-              <p className="mt-2 text-sm text-ink-muted leading-relaxed">
-                {cat.description}
-              </p>
-            </div>
-            <span className="mt-6 text-xs font-semibold uppercase tracking-wider text-primary">
-              Explore shelf &rarr;
-            </span>
-          </Link>
+              <span className="mt-6 text-xs font-semibold uppercase tracking-wider text-primary">
+                Explore shelf &rarr;
+              </span>
+            </Link>
+          </div>
         ))}
       </div>
     </div>

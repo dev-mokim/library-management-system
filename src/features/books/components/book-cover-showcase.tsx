@@ -20,7 +20,7 @@ export function BookCoverShowcase({
   const hasCover = Boolean(book.coverUrl) && !imageFailed;
 
   return (
-    <div className="min-w-0 lg:col-span-5">
+    <div data-aos="fade-up" data-aos-delay={100} className="min-w-0 lg:col-span-5">
       <div className="lg:sticky lg:top-24">
         <div className="group relative rounded-2xl border border-base-border bg-base-surface p-3 shadow-lg sm:p-4">
           <div

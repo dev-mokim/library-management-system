@@ -107,7 +107,7 @@ export function HeroSection() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal className="min-w-0 lg:col-span-5" delay={0.12}>
+          <ScrollReveal className="min-w-0 lg:col-span-5" delay={100}>
             <div className="relative mx-auto h-[330px] w-full max-w-[430px] sm:h-[420px]">
               <div
                 aria-hidden

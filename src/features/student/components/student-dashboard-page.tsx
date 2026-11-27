@@ -13,7 +13,7 @@ export function StudentDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div data-aos="fade-up" data-aos-delay={100} className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-serif text-3xl font-bold text-ink">Student Overview</h1>
           <p className="text-sm text-ink-muted">Track your active books, due dates, and pending requests.</p>
@@ -25,7 +25,7 @@ export function StudentDashboardPage() {
 
       <StudentStats borrows={borrows} fines={fines} />
 
-      <div className="overflow-hidden rounded-xl border border-base-border bg-base-surface">
+      <div data-aos="fade-up" data-aos-delay={200} className="overflow-hidden rounded-xl border border-base-border bg-base-surface">
         <div className="border-b border-base-border px-5 py-4">
           <h2 className="font-serif text-lg font-bold text-ink">Recent Borrowing Activity</h2>
         </div>

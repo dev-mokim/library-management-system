@@ -10,7 +10,9 @@ export function AdminCategoriesPage() {
         title="Category Management"
         subtitle="Organize library books into academic subjects and archive unused categories."
       />
-      <BookStockTable />
+      <div data-aos="fade-up" data-aos-delay={200}>
+        <BookStockTable />
+      </div>
     </div>
   );
 }

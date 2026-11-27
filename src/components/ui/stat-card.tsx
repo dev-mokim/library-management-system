@@ -13,6 +13,7 @@ interface StatCardProps {
   labelClassName?: string;
   valueClassName?: string;
   iconClassName?: string;
+  delay?: number;
 }
 
 const TONE_CLASSES: Record<NonNullable<StatCardProps["tone"]>, string> = {
@@ -32,6 +33,7 @@ export function StatCard({
   labelClassName,
   valueClassName,
   iconClassName,
+  delay = 0,
 }: StatCardProps) {
   const content = (
     <>
@@ -52,7 +54,11 @@ export function StatCard({
   );
 
   return (
-    <div className={cn("rounded-xl border border-base-border bg-base-surface p-5", className)}>
+    <div
+      data-aos="fade-up"
+      data-aos-delay={delay}
+      className={cn("rounded-xl border border-base-border bg-base-surface p-5", className)}
+    >
       {Icon ? (
         <div className="flex items-start justify-between gap-4">
           {content}

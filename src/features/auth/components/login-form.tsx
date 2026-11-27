@@ -52,7 +52,7 @@ export function LoginForm() {
       title="Welcome back"
       description="Sign in to manage borrow requests, due dates, and catalog records."
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
+      <form data-aos="fade-up" data-aos-delay={100} onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
         <FormField
           label="Email Address"
           error={errors.email?.message}
@@ -71,25 +71,27 @@ export function LoginForm() {
           )}
         </FormField>
 
-        <FormField
-          label="Portal Role"
-          controlClassName="mt-1.5 h-11 w-full rounded-lg border border-base-border bg-base-surface px-3.5 text-sm text-ink"
-        >
-          {({ className }) => (
-            <select {...register("role")} className={className}>
-              <option value="student">Student</option>
-              <option value="librarian">Librarian</option>
-              <option value="admin">Administrator</option>
-            </select>
-          )}
-        </FormField>
+        <div data-aos="fade-up" data-aos-delay={200}>
+          <FormField
+            label="Portal Role"
+            controlClassName="mt-1.5 h-11 w-full rounded-lg border border-base-border bg-base-surface px-3.5 text-sm text-ink"
+          >
+            {({ className }) => (
+              <select {...register("role")} className={className}>
+                <option value="student">Student</option>
+                <option value="librarian">Librarian</option>
+                <option value="admin">Administrator</option>
+              </select>
+            )}
+          </FormField>
+        </div>
 
         <Button type="submit" variant="primary" size="lg" className="w-full">
           Sign in to LibraryHub
         </Button>
       </form>
 
-      <div className="mt-6 border-t border-base-border pt-5">
+      <div data-aos="fade-up" data-aos-delay={200} className="mt-6 border-t border-base-border pt-5">
         <p className="text-xs font-medium text-ink-muted text-center">
           Quick Demo Access (Presentation Mode)
         </p>

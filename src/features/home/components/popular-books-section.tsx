@@ -41,7 +41,7 @@ export function PopularBooksSection({ books }: PopularBooksSectionProps) {
 
       <StaggerContainer className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {books.map((book, index) => (
-          <StaggerItem key={book._id}>
+          <StaggerItem key={book._id} delay={(index % 3) * 100}>
             <Link
               href={`/books/${book._id}`}
               className="group flex min-w-0 gap-4 rounded-2xl border border-base-border bg-base-surface p-3 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"

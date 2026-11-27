@@ -32,7 +32,11 @@ export function FaqPage() {
 
   return (
     <div className="flex min-w-0 flex-col overflow-hidden">
-      <section className="relative isolate overflow-hidden bg-ink text-base/95">
+      <section
+        data-aos="fade-up"
+        data-aos-delay={0}
+        className="relative isolate overflow-hidden bg-ink text-base/95"
+      >
         <div
           aria-hidden
           className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/30 blur-3xl"
@@ -72,7 +76,7 @@ export function FaqPage() {
       </section>
 
       <section className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap gap-2.5">
+        <div data-aos="fade-up" data-aos-delay={100} className="flex flex-wrap gap-2.5">
           {CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
             return (
@@ -102,62 +106,63 @@ export function FaqPage() {
 
         {filteredFaqs.length > 0 ? (
           <div className="mt-5 space-y-4">
-            {filteredFaqs.map((faq) => {
+            {filteredFaqs.map((faq, index) => {
               const isOpen = openId === faq.id;
               const panelId = `faq-answer-${faq.id}`;
 
               return (
-                <div
-                  key={faq.id}
-                  className={cn(
-                    "overflow-hidden rounded-2xl border bg-base-surface transition-all duration-300",
-                    isOpen
-                      ? "border-primary/40 shadow-md shadow-primary/10"
-                      : "border-base-border hover:border-primary/30"
-                  )}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenId(isOpen ? null : faq.id)}
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-300 hover:bg-primary-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-6"
-                  >
-                    <span className="min-w-0">
-                      <StatusBadge
-                        status={faq.category}
-                        variant="accent"
-                        className="px-2 py-0.5 text-[10px]"
-                      />
-                      <span className="mt-2 block font-serif text-lg font-bold leading-snug text-ink sm:text-xl">
-                        {faq.question}
-                      </span>
-                    </span>
-                    <span
-                      className={cn(
-                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300",
-                        isOpen
-                          ? "rotate-180 bg-primary text-base/100"
-                          : "bg-primary-soft text-primary"
-                      )}
-                    >
-                      <ChevronDown className="h-4 w-4" />
-                    </span>
-                  </button>
-
+                <div data-aos="fade-up" data-aos-delay={(index % 3) * 100}>
                   <div
-                    id={panelId}
                     className={cn(
-                      "grid transition-all duration-300 ease-out",
+                      "overflow-hidden rounded-2xl border bg-base-surface transition-all duration-300",
                       isOpen
-                        ? "grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0"
+                        ? "border-primary/40 shadow-md shadow-primary/10"
+                        : "border-base-border hover:border-primary/30"
                     )}
                   >
-                    <div className="overflow-hidden">
-                      <p className="px-5 pb-5 text-sm leading-7 text-ink-muted sm:px-6 sm:pb-6">
-                        {faq.answer}
-                      </p>
+                    <button
+                      type="button"
+                      onClick={() => setOpenId(isOpen ? null : faq.id)}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-300 hover:bg-primary-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-6"
+                    >
+                      <span className="min-w-0">
+                        <StatusBadge
+                          status={faq.category}
+                          variant="accent"
+                          className="px-2 py-0.5 text-[10px]"
+                        />
+                        <span className="mt-2 block font-serif text-lg font-bold leading-snug text-ink sm:text-xl">
+                          {faq.question}
+                        </span>
+                      </span>
+                      <span
+                        className={cn(
+                          "flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300",
+                          isOpen
+                            ? "rotate-180 bg-primary text-base/100"
+                            : "bg-primary-soft text-primary"
+                        )}
+                      >
+                        <ChevronDown className="h-4 w-4" />
+                      </span>
+                    </button>
+
+                    <div
+                      id={panelId}
+                      className={cn(
+                        "grid transition-all duration-300 ease-out",
+                        isOpen
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0"
+                      )}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="px-5 pb-5 text-sm leading-7 text-ink-muted sm:px-6 sm:pb-6">
+                          {faq.answer}
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -165,7 +170,11 @@ export function FaqPage() {
             })}
           </div>
         ) : (
-          <div className="mt-5 rounded-2xl border border-base-border bg-base-surface p-8 text-center">
+          <div
+            data-aos="fade-up"
+            data-aos-delay={100}
+            className="mt-5 rounded-2xl border border-base-border bg-base-surface p-8 text-center"
+          >
             <p className="font-serif text-xl font-bold text-ink">
               No matching questions
             </p>
@@ -188,7 +197,11 @@ export function FaqPage() {
       </section>
 
       <section className="mx-auto w-full max-w-5xl px-4 pb-14 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-ink px-6 py-10 text-base/95 sm:px-10 sm:py-12">
+        <div
+          data-aos="fade-up"
+          data-aos-delay={200}
+          className="relative overflow-hidden rounded-3xl bg-ink px-6 py-10 text-base/95 sm:px-10 sm:py-12"
+        >
           <div
             aria-hidden
             className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-primary/30 blur-3xl"

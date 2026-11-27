@@ -12,8 +12,11 @@ export function HowItWorksSection() {
   return (
     <ScrollReveal className="mt-16">
       <StaggerContainer className="grid grid-cols-1 gap-6 rounded-3xl border border-base-border bg-base-surface p-6 sm:p-10 md:grid-cols-3">
-        {HOW_IT_WORKS.map((item) => (
-          <StaggerItem key={item.step}>
+        {HOW_IT_WORKS.map((item, index) => (
+          <StaggerItem
+            key={item.step}
+            delay={(index % 3) * 100}
+          >
             <div className="space-y-3">
               <div
                 className={cn(

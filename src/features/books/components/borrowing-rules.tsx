@@ -4,7 +4,11 @@ import { BookOpen, Clock3, Info, ShieldCheck } from "lucide-react";
 
 export function BorrowingRules() {
   return (
-    <div className="mt-6 rounded-2xl border border-base-border bg-accent-soft/60 p-5">
+    <div
+      data-aos="fade-up"
+      data-aos-delay={200}
+      className="mt-6 rounded-2xl border border-base-border bg-accent-soft/60 p-5"
+    >
       <div className="flex items-center gap-2">
         <Info className="h-4 w-4 text-ink" />
         <h2 className="font-serif text-lg font-bold text-ink">Library Borrowing Rules</h2>

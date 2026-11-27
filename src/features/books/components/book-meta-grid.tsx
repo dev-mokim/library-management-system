@@ -22,7 +22,11 @@ export function BookMetaGrid({ book }: BookMetaGridProps) {
   ];
 
   return (
-    <dl className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+    <dl
+      data-aos="fade-up"
+      data-aos-delay={200}
+      className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3"
+    >
       {metadata.map((item) => (
         <div
           key={item.label}

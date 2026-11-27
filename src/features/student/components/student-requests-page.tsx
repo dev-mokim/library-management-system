@@ -13,7 +13,9 @@ export function StudentRequestsPage() {
         title="My Borrow Requests"
         subtitle="Pending and approved requests awaiting Librarian issue."
       />
-      <StudentBorrowsTable borrows={borrows} />
+      <div data-aos="fade-up" data-aos-delay={200}>
+        <StudentBorrowsTable borrows={borrows} />
+      </div>
     </div>
   );
 }

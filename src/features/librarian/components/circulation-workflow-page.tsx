@@ -20,8 +20,12 @@ export function CirculationWorkflowPage({ title, description }: CirculationWorkf
     <div className="space-y-6">
       <PageHeader title={title} subtitle={description} />
       <ActionToast message={actionToast} />
-      <CirculationFilters />
-      <CirculationWorkflowTable borrows={borrows} onAction={setActionToast} />
+      <div data-aos="fade-up" data-aos-delay={100}>
+        <CirculationFilters />
+      </div>
+      <div data-aos="fade-up" data-aos-delay={200}>
+        <CirculationWorkflowTable borrows={borrows} onAction={setActionToast} />
+      </div>
     </div>
   );
 }

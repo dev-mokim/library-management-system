@@ -13,7 +13,9 @@ export function StudentBorrowedPage() {
         title="Currently Borrowed Books"
         subtitle="Books currently in your possession with due date countdowns."
       />
-      <StudentBorrowsTable borrows={borrows} />
+      <div data-aos="fade-up" data-aos-delay={200}>
+        <StudentBorrowsTable borrows={borrows} />
+      </div>
     </div>
   );
 }

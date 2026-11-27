@@ -2,11 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import {
-  ScrollReveal,
-  StaggerContainer,
-  StaggerItem,
-} from "@/components/shared/motion-primitives";
+import { ScrollReveal } from "@/components/shared/motion-primitives";
 import { BookCard } from "@/features/books/components/book-card";
 import type { Book } from "@/types";
 
@@ -39,21 +35,29 @@ export function NewArrivalsSection({ books, isLoading }: NewArrivalsSectionProps
       </div>
 
       {isLoading ? (
-        <StaggerContainer className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
           {[1, 2, 3, 4].map((n) => (
-            <StaggerItem key={n}>
-              <div className="h-[380px] animate-pulse rounded-2xl border border-base-border bg-base-muted" />
-            </StaggerItem>
+            <div
+              key={n}
+              data-aos="fade-up"
+              data-aos-delay={(n % 3) * 100}
+              className="h-[380px] animate-pulse rounded-2xl border border-base-border bg-base-muted"
+            />
           ))}
-        </StaggerContainer>
+        </div>
       ) : books.length > 0 ? (
-        <StaggerContainer className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:grid-cols-4">
           {books.slice(0, 8).map((book, idx) => (
-            <StaggerItem key={book._id}>
+            <div
+              key={book._id}
+              data-aos="fade-up"
+              data-aos-delay={(idx % 3) * 100}
+              className="h-full"
+            >
               <BookCard book={book} index={idx} />
-            </StaggerItem>
+            </div>
           ))}
-        </StaggerContainer>
+        </div>
       ) : (
         <div className="mt-7 rounded-2xl border border-base-border bg-base-surface p-8 text-center text-sm text-ink-muted">
           No books found in this category yet.

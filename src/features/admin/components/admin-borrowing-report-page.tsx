@@ -10,7 +10,9 @@ export function AdminBorrowingReportPage() {
         title="Borrowing Analytics Report"
         subtitle="Most borrowed titles and department-wise circulation breakdown."
       />
-      <BookStockTable />
+      <div data-aos="fade-up" data-aos-delay={200}>
+        <BookStockTable />
+      </div>
     </div>
   );
 }

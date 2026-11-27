@@ -31,7 +31,11 @@ const INFO_ICONS = {
 export function AboutPage() {
   return (
     <div className="flex min-w-0 flex-col overflow-hidden">
-      <section className="relative isolate overflow-hidden bg-ink text-base/95">
+      <section
+        data-aos="fade-up"
+        data-aos-delay={0}
+        className="relative isolate overflow-hidden bg-ink text-base/95"
+      >
         <div
           aria-hidden
           className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/30 blur-3xl"
@@ -119,7 +123,7 @@ export function AboutPage() {
 
       <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 rounded-3xl border border-base-border bg-base-surface p-6 sm:p-10 lg:grid-cols-2 lg:gap-12">
-          <div className="min-w-0">
+          <div data-aos="fade-up" data-aos-delay={100} className="min-w-0">
             <StatusBadge
               status="Our mission"
               variant="available"
@@ -151,7 +155,11 @@ export function AboutPage() {
             </ul>
           </div>
 
-          <div className="min-w-0 rounded-2xl border border-base-border bg-base p-5 sm:p-6">
+          <div
+            data-aos="fade-up"
+            data-aos-delay={200}
+            className="min-w-0 rounded-2xl border border-base-border bg-base p-5 sm:p-6"
+          >
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
               Digital workflow
             </p>
@@ -180,7 +188,11 @@ export function AboutPage() {
       </section>
 
       <section className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div
+          data-aos="fade-up"
+          data-aos-delay={0}
+          className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+        >
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
               Core pillars
@@ -195,7 +207,11 @@ export function AboutPage() {
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          data-aos="fade-up"
+          data-aos-delay={100}
+          className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {PILLARS.map((pillar) => {
             const Icon = PILLAR_ICONS[pillar.icon as keyof typeof PILLAR_ICONS];
             return (
@@ -221,7 +237,11 @@ export function AboutPage() {
       </section>
 
       <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div
+          data-aos="fade-up"
+          data-aos-delay={200}
+          className="grid grid-cols-1 gap-5 md:grid-cols-3"
+        >
           {INFO_CARDS.map((card) => {
             const Icon = INFO_ICONS[card.icon as keyof typeof INFO_ICONS];
             return (
@@ -244,7 +264,11 @@ export function AboutPage() {
           })}
         </div>
 
-        <div className="relative mt-10 overflow-hidden rounded-3xl bg-ink px-6 py-10 sm:px-10 sm:py-12">
+        <div
+          data-aos="fade-up"
+          data-aos-delay={200}
+          className="relative mt-10 overflow-hidden rounded-3xl bg-ink px-6 py-10 sm:px-10 sm:py-12"
+        >
           <div
             aria-hidden
             className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-primary/30 blur-3xl"

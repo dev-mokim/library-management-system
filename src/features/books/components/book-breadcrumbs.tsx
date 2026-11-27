@@ -10,7 +10,11 @@ interface BookBreadcrumbsProps {
 
 export function BookBreadcrumbs({ categoryName, title }: BookBreadcrumbsProps) {
   return (
-    <div className="flex flex-col gap-4 border-b border-base-border pb-6 sm:flex-row sm:items-center sm:justify-between">
+    <div
+      data-aos="fade-up"
+      data-aos-delay={0}
+      className="flex flex-col gap-4 border-b border-base-border pb-6 sm:flex-row sm:items-center sm:justify-between"
+    >
       <nav aria-label="Breadcrumb" className="min-w-0">
         <ol className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
           <li>

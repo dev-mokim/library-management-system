@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
+import "aos/dist/aos.css";
 import "./globals.css";
 import { AppProviders } from "@/providers/app-providers";
 import { Navbar } from "@/components/layout/navbar";
@@ -33,7 +34,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col bg-base text-ink">
         <AppProviders>
           <Navbar />
-          <main className="flex-1 pb-16 md:pb-0">{children}</main>
+          <main className="flex-1 overflow-x-clip pb-16 md:pb-0">{children}</main>
           <Footer />
         </AppProviders>
       </body>

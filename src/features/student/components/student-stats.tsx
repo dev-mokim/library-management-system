@@ -16,13 +16,19 @@ export function StudentStats({ borrows, fines }: StudentStatsProps) {
       <StatCard
         label="Active & Overdue"
         value={borrows.filter((b) => ["issued", "overdue"].includes(b.status)).length}
+        delay={0}
       />
       <StatCard
         label="Pending Requests"
         value={borrows.filter((b) => b.status === "pending").length}
         accent
+        delay={100}
       />
-      <StatCard label="Unpaid Fine" value={<>BDT {unpaidTotal}</>} />
+      <StatCard
+        label="Unpaid Fine"
+        value={<>BDT {unpaidTotal}</>}
+        delay={200}
+      />
     </div>
   );
 }
