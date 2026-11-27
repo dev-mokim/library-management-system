@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { useActivityLogs } from "@/hooks/use-admin";
 
 export function LogsList() {
@@ -14,7 +14,10 @@ export function LogsList() {
             <p className="text-sm font-semibold text-ink">{log.action}: <span className="font-normal text-ink-muted">{log.target}</span></p>
             <p className="text-xs text-ink-muted">Actor: {log.actor.name} ({log.actor.role})</p>
           </div>
-          <Badge variant="outline">{new Date(log.timestamp).toLocaleDateString()}</Badge>
+          <StatusBadge
+            variant="outline"
+            status={new Date(log.timestamp).toLocaleDateString()}
+          />
         </div>
       ))}
     </div>

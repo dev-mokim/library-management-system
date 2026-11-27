@@ -1,18 +1,16 @@
 ﻿"use client";
 
+import { PageHeader } from "@/components/shared/page-header";
+import { StatCard } from "@/components/ui/stat-card";
 import { CirculationChart } from "./circulation-chart";
 
 export function AdminDashboardPage() {
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-serif text-3xl font-bold text-ink">
-          Administrator Executive Overview
-        </h1>
-        <p className="mt-1 text-sm text-ink-muted">
-          Dinajpur Govt Polytechnic Institute - Real-time Library Metrics
-        </p>
-      </div>
+      <PageHeader
+        title="Administrator Executive Overview"
+        subtitle="Dinajpur Govt Polytechnic Institute - Real-time Library Metrics"
+      />
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {[
@@ -21,17 +19,7 @@ export function AdminDashboardPage() {
           { label: "Issued Copies", value: "41" },
           { label: "Unpaid Fines", value: "BDT 340" },
         ].map((stat) => (
-          <div
-            key={stat.label}
-            className="rounded-xl border border-base-border bg-base-surface p-5"
-          >
-            <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-              {stat.label}
-            </p>
-            <p className="mt-2 font-serif text-3xl font-bold text-ink">
-              {stat.value}
-            </p>
-          </div>
+          <StatCard key={stat.label} label={stat.label} value={stat.value} />
         ))}
       </div>
 

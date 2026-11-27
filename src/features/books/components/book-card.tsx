@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { cn } from "@/lib/utils";
 import { Book } from "@/types";
 
@@ -94,12 +94,11 @@ export function BookCard({ book, index = 0 }: BookCardProps) {
 
         <div className="mt-auto pt-4">
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 border-t border-base-border pt-3">
-            <Badge
+            <StatusBadge
+              status={isAvailable ? `${book.availableCopies} available` : "On loan"}
               variant={isAvailable ? "available" : "outline"}
               className="px-2.5 py-1 text-[10px]"
-            >
-              {isAvailable ? `${book.availableCopies} available` : "On loan"}
-            </Badge>
+            />
             <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary opacity-100 transition-all duration-300 group-hover:translate-x-0.5 sm:opacity-0 sm:group-hover:opacity-100">
               View Details <ArrowRight className="h-3.5 w-3.5" />
             </span>

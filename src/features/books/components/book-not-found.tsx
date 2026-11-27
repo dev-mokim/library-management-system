@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowLeft, BookOpen } from "lucide-react";
+import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
 
 export function BookNotFound() {
@@ -11,10 +12,12 @@ export function BookNotFound() {
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary">
           <BookOpen className="h-5 w-5" />
         </div>
-        <h1 className="mt-5 font-serif text-2xl font-bold text-ink">Book not found</h1>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-          This edition may have been moved or removed from the catalog.
-        </p>
+        <PageHeader
+          title="Book not found"
+          description="This edition may have been moved or removed from the catalog."
+          titleClassName="mt-5 text-2xl"
+          subtitleClassName="mt-2 leading-relaxed"
+        />
         <Button
           asChild
           variant="primary"

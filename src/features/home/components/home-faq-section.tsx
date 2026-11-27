@@ -2,6 +2,7 @@
 
 import { BookOpen, Check, ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { ScrollReveal } from "@/components/shared/motion-primitives";
 import { cn } from "@/lib/utils";
 import { FAQS, GUIDELINES } from "@/features/home/home-data";
 
@@ -9,7 +10,7 @@ export function HomeFaqSection() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+    <ScrollReveal className="grid grid-cols-1 gap-6 lg:grid-cols-[0.9fr_1.1fr]">
       <div className="rounded-3xl border border-base-border bg-base-surface p-7 sm:p-9">
         <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary-soft text-primary">
           <BookOpen className="h-5 w-5" />
@@ -77,6 +78,6 @@ export function HomeFaqSection() {
           })}
         </div>
       </div>
-    </div>
+    </ScrollReveal>
   );
 }

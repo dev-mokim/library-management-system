@@ -3,31 +3,56 @@ import { cn } from "@/lib/utils";
 
 interface PageHeaderProps {
   title: string;
-  eyebrow?: string;
+  subtitle?: string;
   description?: string;
+  eyebrow?: string;
+  action?: ReactNode;
   actions?: ReactNode;
   className?: string;
+  eyebrowClassName?: string;
+  titleClassName?: string;
+  subtitleClassName?: string;
+  actionsClassName?: string;
 }
 
 export function PageHeader({
   title,
-  eyebrow,
+  subtitle,
   description,
+  eyebrow,
+  action,
   actions,
   className,
+  eyebrowClassName,
+  titleClassName,
+  subtitleClassName,
+  actionsClassName,
 }: PageHeaderProps) {
+  const subtitleText = subtitle ?? description;
+  const actionContent = action ?? actions;
+
   return (
-    <div className={cn("flex flex-col gap-4 md:flex-row md:items-end md:justify-between", className)}>
+    <div className={className}>
       <div>
         {eyebrow ? (
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+          <p className={cn("text-xs font-semibold uppercase tracking-[0.18em] text-primary", eyebrowClassName)}>
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="mt-2 font-serif text-3xl text-ink md:text-4xl">{title}</h1>
-        {description ? <p className="mt-2 max-w-2xl text-sm text-ink/65">{description}</p> : null}
+        <h1 className={cn("font-serif text-3xl font-bold text-ink", titleClassName)}>
+          {title}
+        </h1>
+        {subtitleText ? (
+          <p className={cn("mt-1 text-sm text-ink-muted", subtitleClassName)}>
+            {subtitleText}
+          </p>
+        ) : null}
       </div>
-      {actions ? <div className="flex flex-wrap items-center gap-3">{actions}</div> : null}
+      {actionContent ? (
+        <div className={cn("flex flex-wrap items-center gap-3", actionsClassName)}>
+          {actionContent}
+        </div>
+      ) : null}
     </div>
   );
 }

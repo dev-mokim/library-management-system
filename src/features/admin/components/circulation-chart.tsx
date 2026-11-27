@@ -9,7 +9,7 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from "recharts";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/status-badge";
 
 const MONTHLY_STATS = [
   { month: "Jul", issued: 48, returned: 45 },
@@ -31,7 +31,7 @@ export function CirculationChart() {
             Semester circulation activity across CST &amp; allied departments
           </p>
         </div>
-        <Badge variant="available">2026 Academic Term</Badge>
+        <StatusBadge variant="available" status="2026 Academic Term" />
       </div>
 
       <div className="h-72 w-full">

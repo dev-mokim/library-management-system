@@ -1,7 +1,7 @@
 ﻿"use client";
 
-import { Badge } from "@/components/ui/badge";
-import { DataTable } from "@/components/ui/data-table";
+import { DataTable, DATA_TABLE_CLASS_PRESET } from "@/components/ui/data-table";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { useUsers } from "@/hooks/use-admin";
 import type { User } from "@/types";
 
@@ -13,13 +13,10 @@ export function UsersTable() {
       data={users}
       keyExtractor={(u) => u._id}
       containerClassName="overflow-x-auto rounded-xl border border-base-border bg-base-surface"
-      tableClassName="w-full text-left text-sm"
-      theadClassName="bg-base-muted/60 text-xs uppercase text-ink-muted"
+      {...DATA_TABLE_CLASS_PRESET}
       headerRowClassName=""
-      headerCellClassName="px-5 py-3 font-normal tracking-normal text-ink-muted normal-case"
-      bodyClassName="divide-y divide-base-border"
+      headerCellClassName={`${DATA_TABLE_CLASS_PRESET.headerCellClassName} normal-case`}
       rowClassName=""
-      cellClassName="px-5 py-3.5"
       columns={[
         {
           key: "name",
@@ -34,12 +31,12 @@ export function UsersTable() {
         {
           key: "role",
           header: "Role",
-          cell: (u) => <Badge variant="accent">{u.role}</Badge>,
+          cell: (u) => <StatusBadge variant="accent" status={u.role} />,
         },
         {
           key: "status",
           header: "Status",
-          cell: (u) => <Badge variant="available">{u.isActive ? "Active" : "Disabled"}</Badge>,
+          cell: (u) => <StatusBadge variant="available" status={u.isActive ? "Active" : "Disabled"} />,
         },
       ]}
     />

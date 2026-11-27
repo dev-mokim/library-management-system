@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FadeInSection } from "@/components/shared/motion-primitives";
+import { ScrollReveal } from "@/components/shared/motion-primitives";
 import { BorrowingCtaSection } from "@/features/home/components/borrowing-cta-section";
 import { CategoryStrip } from "@/features/home/components/category-strip";
 import { HeroSection } from "@/features/home/components/hero-section";
@@ -37,7 +37,7 @@ export function HomePage() {
     <div className="flex min-w-0 flex-col overflow-hidden">
       <HeroSection />
 
-      <FadeInSection className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <ScrollReveal className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <CategoryStrip
           categories={categories}
           bookCount={books.length}
@@ -46,16 +46,16 @@ export function HomePage() {
         />
         <NewArrivalsSection books={books} isLoading={isLoading} />
         <HowItWorksSection />
-      </FadeInSection>
+      </ScrollReveal>
 
       <StatsBanner />
       <SpotlightSection featuredBook={featuredBook} />
       <PopularBooksSection books={popularBooks} />
 
-      <FadeInSection className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <ScrollReveal className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <HomeFaqSection />
         <BorrowingCtaSection />
-      </FadeInSection>
+      </ScrollReveal>
     </div>
   );
 }

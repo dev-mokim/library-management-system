@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { ScrollReveal } from "@/components/shared/motion-primitives";
 import { Button } from "@/components/ui/button";
 
 export function BorrowingCtaSection() {
   return (
-    <div className="relative mt-10 overflow-hidden rounded-3xl bg-ink px-6 py-10 sm:px-10 sm:py-12">
+    <ScrollReveal className="relative mt-10 overflow-hidden rounded-3xl bg-ink px-6 py-10 sm:px-10 sm:py-12">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-primary/30 blur-3xl"
@@ -49,6 +50,6 @@ export function BorrowingCtaSection() {
           </Button>
         </div>
       </div>
-    </div>
+    </ScrollReveal>
   );
 }

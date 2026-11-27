@@ -1,15 +1,11 @@
-import { Badge } from "@/components/ui/badge";
-import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
+import {
+  DATA_TABLE_HIDDEN_EMPTY_CLASS_PRESET,
+  DataTable,
+  type DataTableColumn,
+} from "@/components/ui/data-table";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { cn, formatDate } from "@/lib/utils";
 import type { BorrowRecord } from "@/types";
-
-const TABLE_CLASSES = {
-  tableClassName: "w-full text-left text-sm",
-  theadClassName: "bg-base-muted/60 text-xs uppercase text-ink-muted",
-  headerCellClassName: "px-5 py-3 font-normal tracking-normal text-ink-muted",
-  bodyClassName: "divide-y divide-base-border [&>tr>td[colspan]]:hidden",
-  cellClassName: "px-5 py-3.5",
-};
 
 const BORROWS_COLUMNS: DataTableColumn<BorrowRecord>[] = [
   {
@@ -39,7 +35,7 @@ const BORROWS_COLUMNS: DataTableColumn<BorrowRecord>[] = [
   {
     key: "status",
     header: "Status",
-    cell: (b) => <Badge variant="accent">{b.status}</Badge>,
+    cell: (b) => <StatusBadge status={b.status} variant="accent" />,
   },
 ];
 
@@ -59,19 +55,7 @@ const RECENT_COLUMNS: DataTableColumn<BorrowRecord>[] = [
   {
     key: "status",
     header: "Status",
-    cell: (b) => (
-      <Badge
-        variant={
-          b.status === "overdue"
-            ? "solidInk"
-            : b.status === "issued"
-            ? "available"
-            : "accent"
-        }
-      >
-        {b.status}
-      </Badge>
-    ),
+    cell: (b) => <StatusBadge status={b.status} />,
   },
 ];
 
@@ -88,7 +72,7 @@ export function StudentBorrowsTable({ borrows, containerClassName }: StudentBorr
       keyExtractor={(b) => b._id}
       emptyMessage=""
       containerClassName={cn("border-base-border bg-base-surface", containerClassName)}
-      {...TABLE_CLASSES}
+      {...DATA_TABLE_HIDDEN_EMPTY_CLASS_PRESET}
     />
   );
 }
@@ -101,7 +85,7 @@ export function StudentRecentBorrowsTable({ borrows, containerClassName }: Stude
       keyExtractor={(b) => b._id}
       emptyMessage=""
       containerClassName={cn("border-base-border bg-base-surface", containerClassName)}
-      {...TABLE_CLASSES}
+      {...DATA_TABLE_HIDDEN_EMPTY_CLASS_PRESET}
     />
   );
 }

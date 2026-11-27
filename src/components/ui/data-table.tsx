@@ -9,6 +9,19 @@ export interface DataTableColumn<T> {
   cellClassName?: string;
 }
 
+export const DATA_TABLE_CLASS_PRESET = {
+  tableClassName: "w-full text-left text-sm",
+  theadClassName: "bg-base-muted/60 text-xs uppercase text-ink-muted",
+  headerCellClassName: "px-5 py-3 font-normal tracking-normal text-ink-muted",
+  bodyClassName: "divide-y divide-base-border",
+  cellClassName: "px-5 py-3.5",
+} as const;
+
+export const DATA_TABLE_HIDDEN_EMPTY_CLASS_PRESET = {
+  ...DATA_TABLE_CLASS_PRESET,
+  bodyClassName: "divide-y divide-base-border [&>tr>td[colspan]]:hidden",
+} as const;
+
 interface DataTableProps<T> {
   data: T[];
   columns: DataTableColumn<T>[];

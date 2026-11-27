@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/providers/app-providers";
 import { Button } from "@/components/ui/button";
+import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
 import { AuthCard } from "./auth-card";
 
@@ -47,35 +48,42 @@ export function RegisterForm() {
       description="Dinajpur Govt Polytechnic Institute Library Portal"
     >
       <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
-        <div>
-          <label className="text-xs font-semibold uppercase tracking-wider text-ink">Full Name</label>
-          <Input {...register("name")} placeholder="e.g. Md. Abdul Mokim" className="mt-1" />
-          {errors.name && <p className="mt-1 text-xs text-primary">{errors.name.message}</p>}
-        </div>
+        <FormField label="Full Name" error={errors.name?.message}>
+          {({ className }) => (
+            <Input
+              {...register("name")}
+              placeholder="e.g. Md. Abdul Mokim"
+              className={className}
+            />
+          )}
+        </FormField>
 
         <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label className="text-xs font-semibold uppercase tracking-wider text-ink">Board Roll</label>
-            <Input {...register("studentId")} placeholder="802810" className="mt-1" />
-            {errors.studentId && <p className="mt-1 text-xs text-primary">{errors.studentId.message}</p>}
-          </div>
-          <div>
-            <label className="text-xs font-semibold uppercase tracking-wider text-ink">Department</label>
-            <Input {...register("department")} className="mt-1" />
-          </div>
+          <FormField label="Board Roll" error={errors.studentId?.message}>
+            {({ className }) => (
+              <Input {...register("studentId")} placeholder="802810" className={className} />
+            )}
+          </FormField>
+          <FormField label="Department">
+            {({ className }) => <Input {...register("department")} className={className} />}
+          </FormField>
         </div>
 
-        <div>
-          <label className="text-xs font-semibold uppercase tracking-wider text-ink">Email Address</label>
-          <Input {...register("email")} placeholder="student@dpi.edu.bd" className="mt-1" />
-          {errors.email && <p className="mt-1 text-xs text-primary">{errors.email.message}</p>}
-        </div>
+        <FormField label="Email Address" error={errors.email?.message}>
+          {({ className }) => (
+            <Input
+              {...register("email")}
+              placeholder="student@dpi.edu.bd"
+              className={className}
+            />
+          )}
+        </FormField>
 
-        <div>
-          <label className="text-xs font-semibold uppercase tracking-wider text-ink">Password</label>
-          <Input type="password" {...register("password")} className="mt-1" />
-          {errors.password && <p className="mt-1 text-xs text-primary">{errors.password.message}</p>}
-        </div>
+        <FormField label="Password" error={errors.password?.message}>
+          {({ className }) => (
+            <Input type="password" {...register("password")} className={className} />
+          )}
+        </FormField>
 
         <Button type="submit" variant="primary" size="lg" className="w-full">
           Complete Registration

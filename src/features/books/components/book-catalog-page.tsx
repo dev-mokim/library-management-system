@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PageHeader } from "@/components/shared/page-header";
 import { BookCard } from "@/features/books/components/book-card";
 import { BookFilters } from "@/features/books/components/book-filters";
 import { useBooks, useCategories } from "@/hooks/use-books";
@@ -15,17 +16,14 @@ export function BookCatalogPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <div className="border-b border-base-border pb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-          Central Archive
-        </p>
-        <h1 className="mt-1 font-serif text-3xl sm:text-4xl font-bold text-ink">
-          Library Book Catalog
-        </h1>
-        <p className="mt-2 text-sm text-ink-muted">
-          Search by title, author, or ISBN and check real-time shelf availability.
-        </p>
-      </div>
+      <PageHeader
+        className="border-b border-base-border pb-6"
+        eyebrow="Central Archive"
+        title="Library Book Catalog"
+        description="Search by title, author, or ISBN and check real-time shelf availability."
+        titleClassName="mt-1 sm:text-4xl"
+        subtitleClassName="mt-2"
+      />
 
       <BookFilters
         categories={categories}

@@ -3,7 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, TrendingUp } from "lucide-react";
-import { FadeInSection } from "@/components/shared/motion-primitives";
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/shared/motion-primitives";
 import { POPULAR_COUNTS, POPULAR_FALLBACK_COVERS } from "@/features/home/home-data";
 import type { Book } from "@/types";
 
@@ -13,7 +17,7 @@ interface PopularBooksSectionProps {
 
 export function PopularBooksSection({ books }: PopularBooksSectionProps) {
   return (
-    <FadeInSection className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+    <ScrollReveal className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink">
@@ -35,45 +39,46 @@ export function PopularBooksSection({ books }: PopularBooksSectionProps) {
         </Link>
       </div>
 
-      <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <StaggerContainer className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {books.map((book, index) => (
-          <Link
-            key={book._id}
-            href={`/books/${book._id}`}
-            className="group flex min-w-0 gap-4 rounded-2xl border border-base-border bg-base-surface p-3 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            <div className="relative h-28 w-20 shrink-0 overflow-hidden rounded-lg bg-base-muted">
-              <Image
-                src={book.coverUrl ?? POPULAR_FALLBACK_COVERS[index % 4]}
-                alt={`Cover of ${book.title}`}
-                fill
-                sizes="80px"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
+          <StaggerItem key={book._id}>
+            <Link
+              href={`/books/${book._id}`}
+              className="group flex min-w-0 gap-4 rounded-2xl border border-base-border bg-base-surface p-3 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <div className="relative h-28 w-20 shrink-0 overflow-hidden rounded-lg bg-base-muted">
+                <Image
+                  src={book.coverUrl ?? POPULAR_FALLBACK_COVERS[index % 4]}
+                  alt={`Cover of ${book.title}`}
+                  fill
+                  sizes="80px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
 
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-2">
-                <span className="truncate rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold text-ink">
-                  {POPULAR_COUNTS[book._id] ?? 40 - index * 6} borrows
-                </span>
-                <span className="font-serif text-lg font-bold text-accent-hover">
-                  0{index + 1}
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="truncate rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold text-ink">
+                    {POPULAR_COUNTS[book._id] ?? 40 - index * 6} borrows
+                  </span>
+                  <span className="font-serif text-lg font-bold text-accent-hover">
+                    0{index + 1}
+                  </span>
+                </div>
+                <h3 className="mt-2 font-serif text-[1rem] font-bold leading-snug text-ink transition-colors group-hover:text-primary line-clamp-2">
+                  {book.title}
+                </h3>
+                <p className="mt-1 truncate text-xs text-ink-muted">
+                  {book.author}
+                </p>
+                <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
+                  Quick view <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </div>
-              <h3 className="mt-2 font-serif text-[1rem] font-bold leading-snug text-ink transition-colors group-hover:text-primary line-clamp-2">
-                {book.title}
-              </h3>
-              <p className="mt-1 truncate text-xs text-ink-muted">
-                {book.author}
-              </p>
-              <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
-                Quick view <ArrowRight className="h-3.5 w-3.5" />
-              </span>
-            </div>
-          </Link>
+            </Link>
+          </StaggerItem>
         ))}
-      </div>
-    </FadeInSection>
+      </StaggerContainer>
+    </ScrollReveal>
   );
 }

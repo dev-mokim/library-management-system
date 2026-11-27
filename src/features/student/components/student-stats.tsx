@@ -1,3 +1,4 @@
+import { StatCard } from "@/components/ui/stat-card";
 import type { BorrowRecord, Fine } from "@/types";
 
 interface StudentStatsProps {
@@ -12,22 +13,16 @@ export function StudentStats({ borrows, fines }: StudentStatsProps) {
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-      <div className="rounded-xl border border-base-border bg-base-surface p-5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Active &amp; Overdue</p>
-        <p className="mt-2 font-serif text-3xl font-bold text-ink">
-          {borrows.filter((b) => ["issued", "overdue"].includes(b.status)).length}
-        </p>
-      </div>
-      <div className="rounded-xl border border-base-border bg-base-surface p-5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Pending Requests</p>
-        <p className="mt-2 font-serif text-3xl font-bold text-primary">
-          {borrows.filter((b) => b.status === "pending").length}
-        </p>
-      </div>
-      <div className="rounded-xl border border-base-border bg-base-surface p-5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Unpaid Fine</p>
-        <p className="mt-2 font-serif text-3xl font-bold text-ink">BDT {unpaidTotal}</p>
-      </div>
+      <StatCard
+        label="Active & Overdue"
+        value={borrows.filter((b) => ["issued", "overdue"].includes(b.status)).length}
+      />
+      <StatCard
+        label="Pending Requests"
+        value={borrows.filter((b) => b.status === "pending").length}
+        accent
+      />
+      <StatCard label="Unpaid Fine" value={<>BDT {unpaidTotal}</>} />
     </div>
   );
 }

@@ -11,7 +11,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { Button } from "@/components/ui/button";
 import { INFO_CARDS, PILLARS, WORKFLOW } from "@/features/info/about-data";
 
@@ -120,9 +120,11 @@ export function AboutPage() {
       <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 rounded-3xl border border-base-border bg-base-surface p-6 sm:p-10 lg:grid-cols-2 lg:gap-12">
           <div className="min-w-0">
-            <Badge variant="available" className="px-3 py-1 text-[10px]">
-              Our mission
-            </Badge>
+            <StatusBadge
+              status="Our mission"
+              variant="available"
+              className="px-3 py-1 text-[10px]"
+            />
             <h2 className="mt-4 font-serif text-2xl font-bold leading-tight text-ink sm:text-3xl lg:text-4xl">
               From register logs to a clearer reading culture.
             </h2>

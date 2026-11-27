@@ -5,10 +5,13 @@ import { cn } from "@/lib/utils";
 interface StatCardProps {
   label: string;
   value: ReactNode;
-  icon: LucideIcon;
+  icon?: LucideIcon;
   hint?: string;
   tone?: "primary" | "accent" | "ink";
+  accent?: boolean;
   className?: string;
+  labelClassName?: string;
+  valueClassName?: string;
   iconClassName?: string;
 }
 
@@ -24,21 +27,42 @@ export function StatCard({
   icon: Icon,
   hint,
   tone = "primary",
+  accent = false,
   className,
+  labelClassName,
+  valueClassName,
   iconClassName,
 }: StatCardProps) {
+  const content = (
+    <>
+      <p className={cn("text-xs font-semibold uppercase tracking-wider text-ink-muted", labelClassName)}>
+        {label}
+      </p>
+      <p
+        className={cn(
+          "mt-2 font-serif text-3xl font-bold text-ink",
+          accent && "text-primary",
+          valueClassName
+        )}
+      >
+        {value}
+      </p>
+      {hint ? <p className="mt-1 text-xs text-ink/50">{hint}</p> : null}
+    </>
+  );
+
   return (
     <div className={cn("rounded-xl border border-base-border bg-base-surface p-5", className)}>
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm text-ink/60">{label}</p>
-          <p className="mt-2 font-serif text-3xl text-ink">{value}</p>
-          {hint ? <p className="mt-1 text-xs text-ink/50">{hint}</p> : null}
+      {Icon ? (
+        <div className="flex items-start justify-between gap-4">
+          {content}
+          <div className={cn("rounded-lg p-3", TONE_CLASSES[tone], iconClassName)}>
+            <Icon className="h-5 w-5" aria-hidden="true" />
+          </div>
         </div>
-        <div className={cn("rounded-lg p-3", TONE_CLASSES[tone], iconClassName)}>
-          <Icon className="h-5 w-5" aria-hidden="true" />
-        </div>
-      </div>
+      ) : (
+        content
+      )}
     </div>
   );
 }

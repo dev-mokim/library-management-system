@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
 import { useSettings } from "@/hooks/use-admin";
 
@@ -19,18 +20,21 @@ export function SettingsForm() {
           System policy settings updated successfully.
         </div>
       )}
-      <div>
-        <label className="text-xs font-semibold uppercase tracking-wider text-ink">Fine Per Late Day (BDT)</label>
-        <Input type="number" defaultValue={settings?.finePerDay ?? 10} className="mt-1.5" />
-      </div>
-      <div>
-        <label className="text-xs font-semibold uppercase tracking-wider text-ink">Default Borrow Duration (Days)</label>
-        <Input type="number" defaultValue={settings?.defaultBorrowDays ?? 14} className="mt-1.5" />
-      </div>
-      <div>
-        <label className="text-xs font-semibold uppercase tracking-wider text-ink">Max Active Books Per Student</label>
-        <Input type="number" defaultValue={settings?.maxBooksPerStudent ?? 3} className="mt-1.5" />
-      </div>
+      <FormField label="Fine Per Late Day (BDT)" controlClassName="mt-1.5">
+        {({ className }) => (
+          <Input type="number" defaultValue={settings?.finePerDay ?? 10} className={className} />
+        )}
+      </FormField>
+      <FormField label="Default Borrow Duration (Days)" controlClassName="mt-1.5">
+        {({ className }) => (
+          <Input type="number" defaultValue={settings?.defaultBorrowDays ?? 14} className={className} />
+        )}
+      </FormField>
+      <FormField label="Max Active Books Per Student" controlClassName="mt-1.5">
+        {({ className }) => (
+          <Input type="number" defaultValue={settings?.maxBooksPerStudent ?? 3} className={className} />
+        )}
+      </FormField>
       <Button type="submit" variant="primary">Save Configuration</Button>
     </form>
   );

@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useAuth } from "@/providers/app-providers";
 import { UserRole } from "@/types";
 import { Button } from "@/components/ui/button";
+import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
 import { AuthCard } from "./auth-card";
 
@@ -52,35 +53,36 @@ export function LoginForm() {
       description="Sign in to manage borrow requests, due dates, and catalog records."
     >
       <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
-        <div>
-          <label className="text-xs font-semibold uppercase tracking-wider text-ink">
-            Email Address
-          </label>
-          <Input {...register("email")} className="mt-1.5" />
-          {errors.email && <p className="mt-1 text-xs text-primary">{errors.email.message}</p>}
-        </div>
+        <FormField
+          label="Email Address"
+          error={errors.email?.message}
+          controlClassName="mt-1.5"
+        >
+          {({ className }) => <Input {...register("email")} className={className} />}
+        </FormField>
 
-        <div>
-          <label className="text-xs font-semibold uppercase tracking-wider text-ink">
-            Password
-          </label>
-          <Input type="password" {...register("password")} className="mt-1.5" />
-          {errors.password && <p className="mt-1 text-xs text-primary">{errors.password.message}</p>}
-        </div>
+        <FormField
+          label="Password"
+          error={errors.password?.message}
+          controlClassName="mt-1.5"
+        >
+          {({ className }) => (
+            <Input type="password" {...register("password")} className={className} />
+          )}
+        </FormField>
 
-        <div>
-          <label className="text-xs font-semibold uppercase tracking-wider text-ink">
-            Portal Role
-          </label>
-          <select
-            {...register("role")}
-            className="mt-1.5 h-11 w-full rounded-lg border border-base-border bg-base-surface px-3.5 text-sm text-ink"
-          >
-            <option value="student">Student</option>
-            <option value="librarian">Librarian</option>
-            <option value="admin">Administrator</option>
-          </select>
-        </div>
+        <FormField
+          label="Portal Role"
+          controlClassName="mt-1.5 h-11 w-full rounded-lg border border-base-border bg-base-surface px-3.5 text-sm text-ink"
+        >
+          {({ className }) => (
+            <select {...register("role")} className={className}>
+              <option value="student">Student</option>
+              <option value="librarian">Librarian</option>
+              <option value="admin">Administrator</option>
+            </select>
+          )}
+        </FormField>
 
         <Button type="submit" variant="primary" size="lg" className="w-full">
           Sign in to LibraryHub

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
-import { FadeInSection } from "@/components/shared/motion-primitives";
+import { ScrollReveal } from "@/components/shared/motion-primitives";
 import { Button } from "@/components/ui/button";
 import { COVERS } from "@/features/home/home-data";
 import type { Book } from "@/types";
@@ -14,7 +14,7 @@ interface SpotlightSectionProps {
 
 export function SpotlightSection({ featuredBook }: SpotlightSectionProps) {
   return (
-    <FadeInSection className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <ScrollReveal className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 overflow-hidden rounded-3xl border border-base-border bg-base-surface lg:grid-cols-2">
         <div className="relative min-h-[360px] overflow-hidden bg-ink p-7 sm:min-h-[460px] sm:p-10">
           <div
@@ -85,6 +85,6 @@ export function SpotlightSection({ featuredBook }: SpotlightSectionProps) {
           </Button>
         </div>
       </div>
-    </FadeInSection>
+    </ScrollReveal>
   );
 }

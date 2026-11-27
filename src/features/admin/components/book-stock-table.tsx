@@ -1,7 +1,7 @@
 ﻿"use client";
 
-import { Badge } from "@/components/ui/badge";
-import { DataTable } from "@/components/ui/data-table";
+import { DataTable, DATA_TABLE_CLASS_PRESET } from "@/components/ui/data-table";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { useBooks } from "@/hooks/use-books";
 import type { Book } from "@/types";
 
@@ -13,13 +13,10 @@ export function BookStockTable() {
       data={books}
       keyExtractor={(b) => b._id}
       containerClassName="overflow-x-auto rounded-xl border border-base-border bg-base-surface"
-      tableClassName="w-full text-left text-sm"
-      theadClassName="bg-base-muted/60 text-xs uppercase text-ink-muted"
+      {...DATA_TABLE_CLASS_PRESET}
       headerRowClassName=""
-      headerCellClassName="px-5 py-3 font-normal tracking-normal text-ink-muted normal-case"
-      bodyClassName="divide-y divide-base-border"
+      headerCellClassName={`${DATA_TABLE_CLASS_PRESET.headerCellClassName} normal-case`}
       rowClassName=""
-      cellClassName="px-5 py-3.5"
       columns={[
         {
           key: "title",
@@ -44,7 +41,12 @@ export function BookStockTable() {
         {
           key: "stock",
           header: "Stock",
-          cell: (b) => <Badge variant="available">{b.availableCopies}/{b.totalCopies}</Badge>,
+          cell: (b) => (
+            <StatusBadge
+              variant="available"
+              status={`${b.availableCopies}/${b.totalCopies}`}
+            />
+          ),
         },
       ]}
     />

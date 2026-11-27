@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { useBook } from "@/hooks/use-books";
 import { useCreateBorrowRequest } from "@/hooks/use-borrows";
 import { useAuth } from "@/providers/app-providers";
@@ -101,17 +101,20 @@ export function BookDetailPage() {
         <div className="min-w-0 lg:col-span-7">
           <div className="animate-in fade-in duration-500">
             <div className="flex flex-wrap items-center gap-2.5">
-              <Badge variant="accent" className="px-3 py-1 text-[11px]">
-                {book.category.name}
-              </Badge>
-              <Badge
+              <StatusBadge
+                status={book.category.name}
+                variant="accent"
+                className="px-3 py-1 text-[11px]"
+              />
+              <StatusBadge
+                status={
+                  isAvailable
+                    ? `${book.availableCopies} copies available`
+                    : "Currently unavailable"
+                }
                 variant={isAvailable ? "available" : "outline"}
                 className="px-3 py-1 text-[11px]"
-              >
-                {isAvailable
-                  ? `${book.availableCopies} copies available`
-                  : "Currently unavailable"}
-              </Badge>
+              />
             </div>
 
             <h1 className="mt-5 break-words font-serif text-3xl font-bold leading-[1.1] text-ink sm:text-4xl lg:text-5xl">

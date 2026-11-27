@@ -9,7 +9,7 @@ import {
   Library,
   Search,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -124,12 +124,11 @@ export function FaqPage() {
                     className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-300 hover:bg-primary-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-6"
                   >
                     <span className="min-w-0">
-                      <Badge
+                      <StatusBadge
+                        status={faq.category}
                         variant="accent"
                         className="px-2 py-0.5 text-[10px]"
-                      >
-                        {faq.category}
-                      </Badge>
+                      />
                       <span className="mt-2 block font-serif text-lg font-bold leading-snug text-ink sm:text-xl">
                         {faq.question}
                       </span>

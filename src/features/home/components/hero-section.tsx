@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Clock, Library, Search, ShieldCheck, Sparkles } from "lucide-react";
 import { type FormEvent, useState } from "react";
-import { FadeInSection } from "@/components/shared/motion-primitives";
+import { ScrollReveal } from "@/components/shared/motion-primitives";
 import { Button } from "@/components/ui/button";
 import { COVERS, POPULAR_SEARCH_TERMS } from "@/features/home/home-data";
 
@@ -22,7 +22,7 @@ export function HeroSection() {
   };
 
   return (
-    <FadeInSection className="relative isolate overflow-hidden bg-ink text-base/95">
+    <section className="relative isolate overflow-hidden bg-ink text-base/95">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/30 blur-3xl"
@@ -34,7 +34,7 @@ export function HeroSection() {
 
       <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="min-w-0 lg:col-span-7">
+          <ScrollReveal className="min-w-0 lg:col-span-7">
             <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5">
               <Sparkles className="h-3.5 w-3.5 shrink-0 text-accent" />
               <p className="truncate text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">
@@ -105,9 +105,9 @@ export function HeroSection() {
                 Live due-date tracking
               </span>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="min-w-0 lg:col-span-5">
+          <ScrollReveal className="min-w-0 lg:col-span-5" delay={0.12}>
             <div className="relative mx-auto h-[330px] w-full max-w-[430px] sm:h-[420px]">
               <div
                 aria-hidden
@@ -168,9 +168,9 @@ export function HeroSection() {
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
-    </FadeInSection>
+    </section>
   );
 }

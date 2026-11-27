@@ -1,8 +1,8 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
+import { DATA_TABLE_CLASS_PRESET, DataTable, type DataTableColumn } from "@/components/ui/data-table";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { cn, formatDate } from "@/lib/utils";
 import type { BorrowRecord } from "@/types";
 
@@ -41,9 +41,7 @@ export function CirculationWorkflowTable({ borrows, onAction }: CirculationWorkf
       key: "status",
       header: "Status",
       cell: (record) => (
-        <Badge variant={record.status === "overdue" ? "solidInk" : "accent"}>
-          {record.status}
-        </Badge>
+        <StatusBadge status={record.status} />
       ),
     },
     {
@@ -93,11 +91,8 @@ export function CirculationWorkflowTable({ borrows, onAction }: CirculationWorkf
       columns={columns}
       keyExtractor={(record) => record._id}
       containerClassName="rounded-xl border border-base-border bg-base-surface"
-      tableClassName="w-full text-left text-sm"
-      theadClassName="bg-base-muted/60 text-xs uppercase text-ink-muted"
+      {...DATA_TABLE_CLASS_PRESET}
       headerCellClassName={HEADER_CELL_CLASS_NAME}
-      bodyClassName="divide-y divide-base-border"
-      cellClassName="px-5 py-3.5"
     />
   );
 }

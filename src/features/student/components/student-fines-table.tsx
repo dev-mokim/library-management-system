@@ -1,5 +1,9 @@
-import { Badge } from "@/components/ui/badge";
-import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
+import {
+  DATA_TABLE_HIDDEN_EMPTY_CLASS_PRESET,
+  DataTable,
+  type DataTableColumn,
+} from "@/components/ui/data-table";
+import { StatusBadge } from "@/components/ui/status-badge";
 import type { Fine } from "@/types";
 
 const COLUMNS: DataTableColumn<Fine>[] = [
@@ -28,7 +32,7 @@ const COLUMNS: DataTableColumn<Fine>[] = [
     key: "status",
     header: "Status",
     cell: (f) => (
-      <Badge variant={f.status === "paid" ? "available" : "solidInk"}>{f.status}</Badge>
+      <StatusBadge status={f.status} variant={f.status === "paid" ? "available" : "solidInk"} />
     ),
   },
 ];
@@ -41,11 +45,7 @@ export function StudentFinesTable({ fines }: { fines: Fine[] }) {
       keyExtractor={(f) => f._id}
       emptyMessage=""
       containerClassName="border-base-border bg-base-surface"
-      tableClassName="w-full text-left text-sm"
-      theadClassName="bg-base-muted/60 text-xs uppercase text-ink-muted"
-      headerCellClassName="px-5 py-3 font-normal tracking-normal text-ink-muted"
-      bodyClassName="divide-y divide-base-border [&>tr>td[colspan]]:hidden"
-      cellClassName="px-5 py-3.5"
+      {...DATA_TABLE_HIDDEN_EMPTY_CLASS_PRESET}
     />
   );
 }

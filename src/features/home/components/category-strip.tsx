@@ -1,5 +1,6 @@
 "use client";
 
+import { ScrollReveal } from "@/components/shared/motion-primitives";
 import type { Category } from "@/types";
 import { categoryButtonClass } from "@/features/home/home-data";
 
@@ -17,7 +18,7 @@ export function CategoryStrip({
   onSelectCategory,
 }: CategoryStripProps) {
   return (
-    <div className="rounded-3xl border border-base-border bg-base-surface p-5 sm:p-7">
+    <ScrollReveal className="rounded-3xl border border-base-border bg-base-surface p-5 sm:p-7">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
@@ -54,6 +55,6 @@ export function CategoryStrip({
           </button>
         ))}
       </div>
-    </div>
+    </ScrollReveal>
   );
 }

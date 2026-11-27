@@ -1,11 +1,15 @@
 "use client";
 
-import { FadeInSection, StaggerGrid, StaggerItem } from "@/components/shared/motion-primitives";
+import {
+  ScrollReveal,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/shared/motion-primitives";
 import { IMPACT_STATS } from "@/features/home/home-data";
 
 export function StatsBanner() {
   return (
-    <FadeInSection className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+    <ScrollReveal className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
       <div className="overflow-hidden rounded-3xl bg-ink shadow-xl shadow-ink/10">
         <div className="grid grid-cols-1 md:grid-cols-[0.85fr_1.15fr]">
           <div className="border-b border-base/10 p-7 sm:p-10 md:border-b-0 md:border-r">
@@ -20,7 +24,7 @@ export function StatsBanner() {
               community moving forward.
             </p>
           </div>
-          <StaggerGrid className="grid grid-cols-2">
+          <StaggerContainer className="grid grid-cols-2">
             {IMPACT_STATS.map((stat) => (
               <StaggerItem key={stat.label}>
                 <div className="border-b border-r border-base/10 p-5 sm:p-7">
@@ -37,9 +41,9 @@ export function StatsBanner() {
                 </div>
               </StaggerItem>
             ))}
-          </StaggerGrid>
+          </StaggerContainer>
         </div>
       </div>
-    </FadeInSection>
+    </ScrollReveal>
   );
 }
