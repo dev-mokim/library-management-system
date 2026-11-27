@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-base text-ink font-sans antialiased selection:bg-accent selection:text-ink;
+  }
+  h1, h2, h3, h4, .font-display {
+    @apply font-serif tracking-tight;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F6F6F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #DCDCD2;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #165B46;
+}
