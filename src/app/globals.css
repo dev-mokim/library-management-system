@@ -2,6 +2,86 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-base: 246 246 242;
+  --color-base-surface: 255 255 255;
+  --color-base-muted: 236 236 229;
+  --color-base-border: 220 220 210;
+
+  --color-ink: 13 43 34;
+  --color-ink-light: 30 66 55;
+  --color-ink-muted: 74 102 93;
+
+  --color-primary: 22 91 70;
+  --color-primary-hover: 17 71 54;
+  --color-primary-soft: 228 239 234;
+  --color-on-primary: 246 246 242;
+
+  --color-accent: 214 181 110;
+  --color-accent-hover: 197 161 86;
+  --color-accent-soft: 247 241 225;
+  --color-on-accent: 13 43 34;
+
+  --color-on-base: 13 43 34;
+  --color-on-surface: 13 43 34;
+  --color-on-ink: 246 246 242;
+
+  --color-chart-grid: var(--color-base-border);
+  --color-chart-axis: var(--color-ink-muted);
+  --color-chart-surface: var(--color-base);
+  --color-chart-text: var(--color-ink);
+  --color-chart-primary: var(--color-primary);
+  --color-chart-accent: var(--color-accent);
+
+  --theme-base: rgb(var(--color-base));
+  --theme-base-surface: rgb(var(--color-base-surface));
+  --theme-base-muted: rgb(var(--color-base-muted));
+  --theme-base-border: rgb(var(--color-base-border));
+  --theme-ink: rgb(var(--color-ink));
+  --theme-ink-light: rgb(var(--color-ink-light));
+  --theme-ink-muted: rgb(var(--color-ink-muted));
+  --theme-primary: rgb(var(--color-primary));
+  --theme-primary-hover: rgb(var(--color-primary-hover));
+  --theme-primary-soft: rgb(var(--color-primary-soft));
+  --theme-on-primary: rgb(var(--color-on-primary));
+  --theme-accent: rgb(var(--color-accent));
+  --theme-accent-hover: rgb(var(--color-accent-hover));
+  --theme-accent-soft: rgb(var(--color-accent-soft));
+  --theme-on-accent: rgb(var(--color-on-accent));
+  --theme-on-ink: rgb(var(--color-on-ink));
+  --theme-chart-grid: rgb(var(--color-chart-grid));
+  --theme-chart-axis: rgb(var(--color-chart-axis));
+  --theme-chart-surface: rgb(var(--color-chart-surface));
+  --theme-chart-text: rgb(var(--color-chart-text));
+  --theme-chart-primary: rgb(var(--color-chart-primary));
+  --theme-chart-accent: rgb(var(--color-chart-accent));
+}
+
+.dark {
+  --color-base: 13 43 34;
+  --color-base-surface: 30 66 55;
+  --color-base-muted: 30 66 55;
+  --color-base-border: 74 102 93;
+
+  --color-ink: 246 246 242;
+  --color-ink-light: 236 236 229;
+  --color-ink-muted: 220 220 210;
+
+  --color-primary: 214 181 110;
+  --color-primary-hover: 197 161 86;
+  --color-primary-soft: 30 66 55;
+  --color-on-primary: 13 43 34;
+
+  --color-accent: 228 239 234;
+  --color-accent-hover: 246 246 242;
+  --color-accent-soft: 30 66 55;
+  --color-on-accent: 13 43 34;
+
+  --color-on-base: 246 246 242;
+  --color-on-surface: 246 246 242;
+  --color-on-ink: 13 43 34;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -16,7 +96,7 @@ html {
     @apply cursor-pointer;
   }
   body {
-    @apply bg-base text-ink font-sans antialiased selection:bg-accent selection:text-ink;
+    @apply bg-base text-ink font-sans antialiased selection:bg-accent selection:text-on-accent;
   }
   h1, h2, h3, h4, .font-display {
     @apply font-serif tracking-tight;
@@ -28,12 +108,12 @@ html {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F6F6F2;
+  background: var(--theme-base);
 }
 ::-webkit-scrollbar-thumb {
-  background: #DCDCD2;
+  background: var(--theme-base-border);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #165B46;
+  background: var(--theme-primary);
 }

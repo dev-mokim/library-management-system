@@ -1,5 +1,7 @@
 import type { Config } from "tailwindcss";
 
+const token = (name: string) => `rgb(var(${name}) / <alpha-value>)`;
+
 const config: Config = {
   darkMode: ["class"],
   content: [
@@ -12,27 +14,46 @@ const config: Config = {
     extend: {
       colors: {
         base: {
-          DEFAULT: "#F6F6F2",
-          surface: "#FFFFFF",
-          muted: "#ECECE5",
-          border: "#DCDCD2",
+          DEFAULT: token("--color-base"),
+          surface: token("--color-base-surface"),
+          muted: token("--color-base-muted"),
+          border: token("--color-base-border"),
+          foreground: token("--color-on-base"),
         },
         ink: {
-          DEFAULT: "#0D2B22",
-          light: "#1E4237",
-          muted: "#4A665D",
+          DEFAULT: token("--color-ink"),
+          light: token("--color-ink-light"),
+          muted: token("--color-ink-muted"),
+          foreground: token("--color-on-ink"),
         },
         primary: {
-          DEFAULT: "#165B46",
-          hover: "#114736",
-          soft: "#E4EFEA",
-          foreground: "#F6F6F2",
+          DEFAULT: token("--color-primary"),
+          hover: token("--color-primary-hover"),
+          soft: token("--color-primary-soft"),
+          foreground: token("--color-on-primary"),
+          on: token("--color-on-primary"),
         },
         accent: {
-          DEFAULT: "#D6B56E",
-          hover: "#C5A156",
-          soft: "#F7F1E1",
-          foreground: "#0D2B22",
+          DEFAULT: token("--color-accent"),
+          hover: token("--color-accent-hover"),
+          soft: token("--color-accent-soft"),
+          foreground: token("--color-on-accent"),
+          on: token("--color-on-accent"),
+        },
+        on: {
+          base: token("--color-on-base"),
+          surface: token("--color-on-surface"),
+          ink: token("--color-on-ink"),
+          primary: token("--color-on-primary"),
+          accent: token("--color-on-accent"),
+        },
+        chart: {
+          grid: token("--color-chart-grid"),
+          axis: token("--color-chart-axis"),
+          surface: token("--color-chart-surface"),
+          text: token("--color-chart-text"),
+          primary: token("--color-chart-primary"),
+          accent: token("--color-chart-accent"),
         },
       },
       fontFamily: {

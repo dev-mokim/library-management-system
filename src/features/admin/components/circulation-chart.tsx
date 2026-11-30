@@ -10,6 +10,7 @@ import {
   CartesianGrid,
 } from "recharts";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { THEME_COLOR } from "@/lib/theme-tokens";
 
 const MONTHLY_STATS = [
   { month: "Jul", issued: 48, returned: 45 },
@@ -37,18 +38,35 @@ export function CirculationChart() {
       <div className="h-72 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={MONTHLY_STATS}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#DCDCD2" />
-            <XAxis dataKey="month" stroke="#4A665D" fontSize={12} />
-            <YAxis stroke="#4A665D" fontSize={12} />
+            <CartesianGrid
+              strokeDasharray="3 3"
+              stroke={THEME_COLOR.chartGrid}
+            />
+            <XAxis
+              dataKey="month"
+              stroke={THEME_COLOR.chartAxis}
+              fontSize={12}
+            />
+            <YAxis stroke={THEME_COLOR.chartAxis} fontSize={12} />
             <Tooltip
               contentStyle={{
-                backgroundColor: "#F6F6F2",
-                borderColor: "#DCDCD2",
-                color: "#0D2B22",
+                backgroundColor: THEME_COLOR.chartSurface,
+                borderColor: THEME_COLOR.chartGrid,
+                color: THEME_COLOR.chartText,
               }}
             />
-            <Bar dataKey="issued" name="Issued" fill="#165B46" radius={[6, 6, 0, 0]} />
-            <Bar dataKey="returned" name="Returned" fill="#D6B56E" radius={[6, 6, 0, 0]} />
+            <Bar
+              dataKey="issued"
+              name="Issued"
+              fill={THEME_COLOR.chartPrimary}
+              radius={[6, 6, 0, 0]}
+            />
+            <Bar
+              dataKey="returned"
+              name="Returned"
+              fill={THEME_COLOR.chartAccent}
+              radius={[6, 6, 0, 0]}
+            />
           </BarChart>
         </ResponsiveContainer>
       </div>
