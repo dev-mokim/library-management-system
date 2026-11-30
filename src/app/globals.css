@@ -11,6 +11,10 @@ html {
 }
 
 @layer base {
+  a[href],
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
   body {
     @apply bg-base text-ink font-sans antialiased selection:bg-accent selection:text-ink;
   }

@@ -75,7 +75,7 @@ export function HeroSection() {
                 type="submit"
                 variant="accent"
                 size="lg"
-                className="w-full shrink-0 gap-2 sm:w-auto"
+                className="w-full shrink-0 gap-2 focus-visible:ring-accent sm:w-auto"
               >
                 Search <ArrowRight className="h-4 w-4" />
               </Button>
@@ -88,7 +88,7 @@ export function HeroSection() {
                   key={term}
                   type="button"
                   onClick={() => goToSearch(term)}
-                  className="rounded-full border border-base/15 bg-base/5 px-3 py-1.5 text-xs text-base/80 transition-colors hover:border-accent hover:bg-accent/15 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+                  className="cursor-pointer rounded-full border border-base/15 bg-base/5 px-3 py-1.5 text-xs text-base/80 transition-colors hover:border-accent hover:bg-accent/15 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
                 >
                   {term}
                 </button>

@@ -232,7 +232,7 @@ export function FaqPage() {
               asChild
               variant="accent"
               size="lg"
-              className="w-full cursor-pointer gap-2 transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.99] sm:w-auto"
+              className="w-full cursor-pointer gap-2 transition-all duration-300 hover:-translate-y-0.5 focus-visible:ring-accent active:scale-[0.99] sm:w-auto"
             >
               <Link href="/books" className="cursor-pointer">
                 Explore books <ArrowRight className="h-4 w-4" />

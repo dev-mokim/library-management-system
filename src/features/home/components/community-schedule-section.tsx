@@ -159,7 +159,7 @@ export function CommunityScheduleSection() {
             asChild
             variant="accent"
             size="lg"
-            className={cn("group mt-4 w-fit cursor-pointer gap-2")}
+            className={cn("group mt-4 w-fit cursor-pointer gap-2 focus-visible:ring-accent")}
           >
             <Link href="/books" className="cursor-pointer">
               Check Available Books

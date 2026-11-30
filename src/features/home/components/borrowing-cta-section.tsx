@@ -34,19 +34,21 @@ export function BorrowingCtaSection() {
             asChild
             variant="accent"
             size="lg"
-            className="w-full gap-2 sm:w-auto"
+            className="w-full gap-2 focus-visible:ring-accent sm:w-auto"
           >
-            <Link href="/register">
+            <Link href="/register" className="cursor-pointer">
               Create library account <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
           <Button
             asChild
-            variant="outline"
+            variant="outlineLight"
             size="lg"
-            className="w-full border-base/25 text-base/90 hover:bg-base/10 sm:w-auto"
+            className="w-full gap-2 transition-all duration-300 hover:-translate-y-0.5 focus-visible:ring-accent active:scale-[0.99] sm:w-auto"
           >
-            <Link href="/books">Explore full catalog</Link>
+            <Link href="/books" className="cursor-pointer">
+              Explore full catalog
+            </Link>
           </Button>
         </div>
       </div>

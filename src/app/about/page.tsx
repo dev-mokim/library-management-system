@@ -1,4 +1,4 @@
-import { AboutPage } from "@/features/info/components/about-page";
+import { AboutPage } from "@/features/about/components/about-page";
 
 export default function Page() {
   return (
