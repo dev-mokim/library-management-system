@@ -21,7 +21,7 @@ export function CategoryStrip({
     <ScrollReveal className="rounded-3xl border border-base-border bg-base-surface p-5 sm:p-7">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-text">
             Explore the shelves
           </p>
           <h2 className="mt-2 font-serif text-2xl font-bold text-ink sm:text-3xl">
@@ -31,7 +31,7 @@ export function CategoryStrip({
             Find the right section before you reach the stack.
           </p>
         </div>
-        <span className="self-start rounded-full bg-primary-soft px-3 py-1.5 text-xs font-semibold text-primary">
+        <span className="self-start rounded-full bg-primary-soft px-3 py-1.5 text-xs font-semibold text-primary-text">
           {bookCount} titles
         </span>
       </div>

@@ -24,12 +24,14 @@ const config: Config = {
           DEFAULT: token("--color-ink"),
           light: token("--color-ink-light"),
           muted: token("--color-ink-muted"),
+          accent: token("--color-ink-accent"),
           foreground: token("--color-on-ink"),
         },
         primary: {
           DEFAULT: token("--color-primary"),
           hover: token("--color-primary-hover"),
           soft: token("--color-primary-soft"),
+          text: token("--color-primary-text"),
           foreground: token("--color-on-primary"),
           on: token("--color-on-primary"),
         },
@@ -39,6 +41,12 @@ const config: Config = {
           soft: token("--color-accent-soft"),
           foreground: token("--color-on-accent"),
           on: token("--color-on-accent"),
+        },
+        banner: {
+          DEFAULT: token("--color-banner"),
+          surface: token("--color-banner-surface"),
+          ink: token("--color-banner-ink"),
+          muted: token("--color-banner-muted"),
         },
         on: {
           base: token("--color-on-base"),

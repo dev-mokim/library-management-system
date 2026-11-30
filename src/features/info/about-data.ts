@@ -27,7 +27,7 @@ export const PILLARS = [
     description:
       "See how many copies are on the shelf before you walk to the library.",
     icon: "search",
-    tone: "bg-primary-soft text-primary",
+    tone: "bg-primary-soft text-primary-text",
   },
   {
     title: "Role-Based Workflow",
@@ -41,7 +41,7 @@ export const PILLARS = [
     description:
       "Late returns are calculated automatically at BDT 10/day with no guesswork.",
     icon: "shield",
-    tone: "bg-primary-soft text-primary",
+    tone: "bg-primary-soft text-primary-text",
   },
   {
     title: "Curated Academic Archive",

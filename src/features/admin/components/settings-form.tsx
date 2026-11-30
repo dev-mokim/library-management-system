@@ -18,7 +18,7 @@ export function SettingsForm() {
       className="max-w-xl space-y-4 rounded-xl border border-base-border bg-base-surface p-6"
     >
       {saved && (
-        <div className="rounded-lg bg-primary-soft px-4 py-2.5 text-sm font-medium text-primary">
+        <div className="rounded-lg bg-primary-soft px-4 py-2.5 text-sm font-medium text-primary-text">
           System policy settings updated successfully.
         </div>
       )}

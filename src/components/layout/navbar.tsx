@@ -17,6 +17,7 @@ import {
   HiOutlineUserPlus,
   HiOutlineXMark,
 } from "react-icons/hi2";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { useScrollDirection } from "@/hooks/use-scroll-direction";
 import { cn } from "@/lib/utils";
@@ -88,7 +89,7 @@ export function Navbar() {
               <HiOutlineBuildingLibrary className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="font-serif text-xl font-bold tracking-tight text-ink sm:text-2xl">
-              Library<span className="text-primary">Hub</span>
+              Library<span className="text-primary-text">Hub</span>
             </span>
           </Link>
 
@@ -106,7 +107,7 @@ export function Navbar() {
                   className={cn(
                     "inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-300 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                     isActive
-                      ? "bg-primary-soft font-semibold text-primary"
+                      ? "bg-primary-soft font-semibold text-primary-text"
                       : "text-ink-muted hover:bg-base-muted hover:text-ink"
                   )}
                 >
@@ -118,6 +119,7 @@ export function Navbar() {
           </nav>
 
           <div className="hidden items-center gap-2.5 md:flex">
+            <ThemeToggle />
             {user ? (
               <>
                 <Button
@@ -195,7 +197,7 @@ export function Navbar() {
                 className={cn(
                   "relative flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium transition-all duration-300 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                   isActive
-                    ? "text-primary"
+                    ? "text-primary-text"
                     : "text-ink-muted hover:bg-primary-soft/60 hover:text-ink"
                 )}
               >
@@ -227,7 +229,7 @@ export function Navbar() {
             className={cn(
               "relative flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium transition-all duration-300 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
               isMenuOpen
-                ? "text-primary"
+                ? "text-primary-text"
                 : "text-ink-muted hover:bg-primary-soft/60 hover:text-ink"
             )}
           >
@@ -266,7 +268,7 @@ export function Navbar() {
 
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-text">
                 LibraryHub
               </p>
               <h2 className="mt-1 font-serif text-xl font-bold text-ink">
@@ -299,7 +301,7 @@ export function Navbar() {
                   className={cn(
                     "flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                     isActive
-                      ? "bg-primary-soft text-primary"
+                      ? "bg-primary-soft text-primary-text"
                       : "text-ink-muted hover:bg-base-muted hover:text-ink"
                   )}
                 >
@@ -311,6 +313,7 @@ export function Navbar() {
           </nav>
 
           <div className="mt-6 space-y-3 border-t border-base-border pt-5">
+            <ThemeToggle showLabel />
             {user ? (
               <>
                 <Button

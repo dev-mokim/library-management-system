@@ -41,20 +41,20 @@ export function BookCoverShowcase({
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
             ) : (
-              <div className="flex h-full w-full flex-col justify-between bg-primary p-7 text-base/95">
+              <div className="flex h-full w-full flex-col justify-between bg-primary p-7 text-on-primary/95">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-accent">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-on-primary/80">
                     {book.category.name}
                   </p>
-                  <h2 className="mt-5 font-serif text-3xl font-bold leading-tight text-base/100 sm:text-4xl">
+                  <h2 className="mt-5 font-serif text-3xl font-bold leading-tight text-on-primary sm:text-4xl">
                     {book.title}
                   </h2>
                 </div>
-                <div className="border-t border-base/20 pt-5">
-                  <p className="text-xs uppercase tracking-[0.18em] text-base/65">
+                <div className="border-t border-on-primary/20 pt-5">
+                  <p className="text-xs uppercase tracking-[0.18em] text-on-primary/70">
                     Author
                   </p>
-                  <p className="mt-1 font-serif text-xl text-accent">{book.author}</p>
+                  <p className="mt-1 font-serif text-xl text-on-primary/80">{book.author}</p>
                 </div>
               </div>
             )}
@@ -63,7 +63,7 @@ export function BookCoverShowcase({
               aria-hidden
               className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-base/15"
             />
-            <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-base/20 bg-ink/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-base/95 shadow-lg backdrop-blur-sm">
+            <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-banner-ink/20 bg-banner/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-banner-ink shadow-lg backdrop-blur-sm">
               <MapPin className="h-3.5 w-3.5 text-accent" />
               {book.shelfNumber}
             </div>

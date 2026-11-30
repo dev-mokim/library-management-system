@@ -17,8 +17,8 @@ interface StatCardProps {
 }
 
 const TONE_CLASSES: Record<NonNullable<StatCardProps["tone"]>, string> = {
-  primary: "bg-primary/10 text-primary",
-  accent: "bg-accent/15 text-accent",
+  primary: "bg-primary/10 text-primary-text",
+  accent: "bg-accent/15 text-ink",
   ink: "bg-ink/10 text-ink",
 };
 
@@ -43,13 +43,13 @@ export function StatCard({
       <p
         className={cn(
           "mt-2 font-serif text-3xl font-bold text-ink",
-          accent && "text-primary",
+          accent && "text-primary-text",
           valueClassName
         )}
       >
         {value}
       </p>
-      {hint ? <p className="mt-1 text-xs text-ink/50">{hint}</p> : null}
+      {hint ? <p className="mt-1 text-xs text-ink/60">{hint}</p> : null}
     </>
   );
 

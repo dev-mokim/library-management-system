@@ -34,7 +34,7 @@ export function AboutPage() {
       <section
         data-aos="fade-up"
         data-aos-delay={0}
-        className="relative isolate overflow-hidden bg-ink text-base/95"
+        className="relative isolate overflow-hidden bg-banner text-banner-ink"
       >
         <div
           aria-hidden
@@ -55,10 +55,10 @@ export function AboutPage() {
                 </p>
               </div>
 
-              <h1 className="mt-5 font-serif text-4xl font-bold leading-[1.1] text-base/100 sm:text-5xl lg:text-6xl">
+              <h1 className="mt-5 font-serif text-4xl font-bold leading-[1.1] text-banner-ink sm:text-5xl lg:text-6xl">
                 Modernising Academic Knowledge &amp; Campus Reading
               </h1>
-              <p className="mt-5 max-w-2xl text-sm leading-relaxed text-base/70 sm:text-[1rem]">
+              <p className="mt-5 max-w-2xl text-sm leading-relaxed text-banner-muted sm:text-[1rem]">
                 LibraryHub is the digital heart of the Central Library at
                 Dinajpur Govt Polytechnic Institute — built with the Department
                 of Computer Science &amp; Technology to make every book easier
@@ -78,9 +78,9 @@ export function AboutPage() {
                 </Button>
                 <Button
                   asChild
-                  variant="outline"
+                  variant="outlineLight"
                   size="lg"
-                  className="w-full cursor-pointer border-base/25 text-base/90 transition-all duration-300 hover:-translate-y-0.5 hover:bg-base/10 active:scale-[0.99] sm:w-auto"
+                  className="w-full cursor-pointer border-banner-ink/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-banner-ink/15 active:scale-[0.99] sm:w-auto"
                 >
                   <Link href="/faq" className="cursor-pointer">
                     Read the FAQ
@@ -90,29 +90,29 @@ export function AboutPage() {
             </div>
 
             <div className="min-w-0 lg:col-span-4">
-              <div className="rounded-3xl border border-base/15 bg-base/10 p-6 backdrop-blur-sm sm:p-7">
+              <div className="rounded-3xl border border-banner-ink/15 bg-banner-ink/10 p-6 backdrop-blur-sm sm:p-7">
                 <div className="flex items-start gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-ink">
                     <Library className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold leading-snug text-base/95">
+                    <p className="text-xs font-semibold leading-snug text-banner-ink">
                       Dinajpur Govt Polytechnic Institute
                     </p>
-                    <p className="mt-1 text-[11px] leading-relaxed text-base/60">
+                    <p className="mt-1 text-[11px] leading-relaxed text-banner-muted">
                       Department of Computer Science &amp; Technology
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-6 grid grid-cols-2 gap-4 border-t border-base/15 pt-6">
+                <div className="mt-6 grid grid-cols-2 gap-4 border-t border-banner-ink/15 pt-6">
                   <div>
                     <p className="font-serif text-2xl font-bold text-accent">20+</p>
-                    <p className="mt-1 text-[11px] text-base/60">Curated titles</p>
+                    <p className="mt-1 text-[11px] text-banner-muted">Curated titles</p>
                   </div>
                   <div>
                     <p className="font-serif text-2xl font-bold text-accent">24/7</p>
-                    <p className="mt-1 text-[11px] text-base/60">Catalog access</p>
+                    <p className="mt-1 text-[11px] text-banner-muted">Catalog access</p>
                   </div>
                 </div>
               </div>
@@ -146,7 +146,7 @@ export function AboutPage() {
                 "Automated due-date and fine tracking in every dashboard.",
               ].map((item) => (
                 <li key={item} className="flex gap-3 text-sm text-ink-muted">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-text">
                     <Check className="h-3 w-3" />
                   </span>
                   <span>{item}</span>
@@ -160,7 +160,7 @@ export function AboutPage() {
             data-aos-delay={200}
             className="min-w-0 rounded-2xl border border-base-border bg-base p-5 sm:p-6"
           >
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-text">
               Digital workflow
             </p>
             <div className="mt-5 space-y-4">
@@ -169,7 +169,7 @@ export function AboutPage() {
                   key={step.title}
                   className="flex gap-4 rounded-xl border border-base-border bg-base-surface p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-xs font-bold text-primary">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-xs font-bold text-primary-text">
                     0{index + 1}
                   </span>
                   <div className="min-w-0">
@@ -194,7 +194,7 @@ export function AboutPage() {
           className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
         >
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-text">
               Core pillars
             </p>
             <h2 className="mt-2 font-serif text-2xl font-bold text-ink sm:text-3xl">
@@ -267,7 +267,7 @@ export function AboutPage() {
         <div
           data-aos="fade-up"
           data-aos-delay={200}
-          className="relative mt-10 overflow-hidden rounded-3xl bg-ink px-6 py-10 sm:px-10 sm:py-12"
+          className="relative mt-10 overflow-hidden rounded-3xl bg-banner px-6 py-10 sm:px-10 sm:py-12"
         >
           <div
             aria-hidden
@@ -282,10 +282,10 @@ export function AboutPage() {
               <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
                 Start reading today
               </p>
-              <h2 className="mt-3 font-serif text-2xl font-bold leading-tight text-base/100 sm:text-3xl">
+              <h2 className="mt-3 font-serif text-2xl font-bold leading-tight text-banner-ink sm:text-3xl">
                 Your next edition is already on the shelf.
               </h2>
-              <p className="mt-2 max-w-xl text-sm text-base/65">
+              <p className="mt-2 max-w-xl text-sm text-banner-muted">
                 Browse the catalog, check live availability, and place a request
                 in minutes.
               </p>

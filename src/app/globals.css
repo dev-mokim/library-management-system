@@ -3,33 +3,40 @@
 @tailwind utilities;
 
 :root {
-  --color-base: 246 246 242;
+  --color-base: 248 250 252;
   --color-base-surface: 255 255 255;
-  --color-base-muted: 236 236 229;
-  --color-base-border: 220 220 210;
+  --color-base-muted: 241 245 249;
+  --color-base-border: 226 232 240;
 
-  --color-ink: 13 43 34;
-  --color-ink-light: 30 66 55;
-  --color-ink-muted: 74 102 93;
+  --color-ink: 15 23 42;
+  --color-ink-light: 30 41 59;
+  --color-ink-muted: 100 116 139;
+  --color-ink-accent: 217 119 6;
 
-  --color-primary: 22 91 70;
-  --color-primary-hover: 17 71 54;
-  --color-primary-soft: 228 239 234;
-  --color-on-primary: 246 246 242;
+  --color-primary: 30 58 138;
+  --color-primary-hover: 29 78 216;
+  --color-primary-soft: 239 246 255;
+  --color-primary-text: 30 58 138;
+  --color-on-primary: 255 255 255;
 
-  --color-accent: 214 181 110;
-  --color-accent-hover: 197 161 86;
-  --color-accent-soft: 247 241 225;
-  --color-on-accent: 13 43 34;
+  --color-accent: 245 158 11;
+  --color-accent-hover: 217 119 6;
+  --color-accent-soft: 254 243 199;
+  --color-on-accent: 15 23 42;
 
-  --color-on-base: 13 43 34;
-  --color-on-surface: 13 43 34;
-  --color-on-ink: 246 246 242;
+  --color-banner: 15 23 42;
+  --color-banner-surface: 30 41 59;
+  --color-banner-ink: 248 250 252;
+  --color-banner-muted: 148 163 184;
+
+  --color-on-base: 15 23 42;
+  --color-on-surface: 15 23 42;
+  --color-on-ink: 248 250 252;
 
   --color-chart-grid: var(--color-base-border);
   --color-chart-axis: var(--color-ink-muted);
-  --color-chart-surface: var(--color-base);
-  --color-chart-text: var(--color-ink);
+  --color-chart-surface: var(--color-base-surface);
+  --color-chart-text: var(--color-ink-light);
   --color-chart-primary: var(--color-primary);
   --color-chart-accent: var(--color-accent);
 
@@ -40,15 +47,23 @@
   --theme-ink: rgb(var(--color-ink));
   --theme-ink-light: rgb(var(--color-ink-light));
   --theme-ink-muted: rgb(var(--color-ink-muted));
+  --theme-ink-accent: rgb(var(--color-ink-accent));
   --theme-primary: rgb(var(--color-primary));
   --theme-primary-hover: rgb(var(--color-primary-hover));
   --theme-primary-soft: rgb(var(--color-primary-soft));
+  --theme-primary-text: rgb(var(--color-primary-text));
   --theme-on-primary: rgb(var(--color-on-primary));
   --theme-accent: rgb(var(--color-accent));
   --theme-accent-hover: rgb(var(--color-accent-hover));
   --theme-accent-soft: rgb(var(--color-accent-soft));
   --theme-on-accent: rgb(var(--color-on-accent));
+  --theme-on-base: rgb(var(--color-on-base));
+  --theme-on-surface: rgb(var(--color-on-surface));
   --theme-on-ink: rgb(var(--color-on-ink));
+  --theme-banner: rgb(var(--color-banner));
+  --theme-banner-surface: rgb(var(--color-banner-surface));
+  --theme-banner-ink: rgb(var(--color-banner-ink));
+  --theme-banner-muted: rgb(var(--color-banner-muted));
   --theme-chart-grid: rgb(var(--color-chart-grid));
   --theme-chart-axis: rgb(var(--color-chart-axis));
   --theme-chart-surface: rgb(var(--color-chart-surface));
@@ -58,32 +73,41 @@
 }
 
 .dark {
-  --color-base: 13 43 34;
-  --color-base-surface: 30 66 55;
-  --color-base-muted: 30 66 55;
-  --color-base-border: 74 102 93;
+  color-scheme: dark;
+  --color-base: 11 17 32;
+  --color-base-surface: 17 24 39;
+  --color-base-muted: 30 41 59;
+  --color-base-border: 51 65 85;
 
-  --color-ink: 246 246 242;
-  --color-ink-light: 236 236 229;
-  --color-ink-muted: 220 220 210;
+  --color-ink: 241 245 249;
+  --color-ink-light: 203 213 225;
+  --color-ink-muted: 148 163 184;
+  --color-ink-accent: 251 191 36;
 
-  --color-primary: 214 181 110;
-  --color-primary-hover: 197 161 86;
-  --color-primary-soft: 30 66 55;
-  --color-on-primary: 13 43 34;
+  --color-primary: 59 130 246;
+  --color-primary-hover: 96 165 250;
+  --color-primary-soft: 23 37 84;
+  --color-primary-text: 96 165 250;
+  --color-on-primary: 255 255 255;
 
-  --color-accent: 228 239 234;
-  --color-accent-hover: 246 246 242;
-  --color-accent-soft: 30 66 55;
-  --color-on-accent: 13 43 34;
+  --color-accent: 251 191 36;
+  --color-accent-hover: 245 158 11;
+  --color-accent-soft: 69 26 3;
+  --color-on-accent: 11 17 32;
 
-  --color-on-base: 246 246 242;
-  --color-on-surface: 246 246 242;
-  --color-on-ink: 13 43 34;
+  --color-banner: 15 23 42;
+  --color-banner-surface: 30 41 59;
+  --color-banner-ink: 248 250 252;
+  --color-banner-muted: 148 163 184;
+
+  --color-on-base: 241 245 249;
+  --color-on-surface: 241 245 249;
+  --color-on-ink: 11 17 32;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 [data-aos="fade-up"][data-aos="fade-up"] {
@@ -96,7 +120,7 @@ html {
     @apply cursor-pointer;
   }
   body {
-    @apply bg-base text-ink font-sans antialiased selection:bg-accent selection:text-on-accent;
+    @apply bg-base text-ink font-sans antialiased transition-colors duration-300 selection:bg-accent selection:text-on-accent;
   }
   h1, h2, h3, h4, .font-display {
     @apply font-serif tracking-tight;

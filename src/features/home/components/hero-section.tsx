@@ -22,7 +22,7 @@ export function HeroSection() {
   };
 
   return (
-    <section className="relative isolate overflow-hidden bg-ink text-base/95">
+    <section className="relative isolate overflow-hidden bg-banner text-banner-ink">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/30 blur-3xl"
@@ -42,7 +42,7 @@ export function HeroSection() {
               </p>
             </div>
 
-            <h1 className="mt-5 font-serif text-[2.5rem] font-bold leading-[1.08] text-base/100 sm:text-5xl lg:text-[4rem]">
+            <h1 className="mt-5 font-serif text-[2.5rem] font-bold leading-[1.08] text-banner-ink sm:text-5xl lg:text-[4rem]">
               Your library,{" "}
               <span className="relative inline-block text-accent">
                 beautifully
@@ -51,7 +51,7 @@ export function HeroSection() {
               within reach.
             </h1>
 
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-base/70 sm:text-[1rem]">
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-banner-muted sm:text-[1rem]">
               Explore the catalog, reserve the books you need, and keep every
               due date in view — all from one calm, organised place.
             </p>
@@ -61,14 +61,14 @@ export function HeroSection() {
               className="mt-7 flex flex-col gap-3 sm:max-w-xl sm:flex-row"
             >
               <div className="relative min-w-0 flex-1">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-base/60" />
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-banner-muted" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search title, author or ISBN"
                   aria-label="Search books"
-                  className="h-12 w-full rounded-xl border border-base/15 bg-base/10 pl-11 pr-4 text-sm text-base/100 placeholder:text-base/55 focus:border-accent focus:bg-base/15 focus:outline-none focus:ring-2 focus:ring-accent/30"
+                  className="h-12 w-full rounded-xl border border-banner-ink/15 bg-banner-ink/10 pl-11 pr-4 text-sm text-banner-ink placeholder:text-banner-ink focus:border-accent focus:bg-banner-ink/15 focus:outline-none focus:ring-2 focus:ring-accent/30"
                 />
               </div>
               <Button
@@ -82,20 +82,20 @@ export function HeroSection() {
             </form>
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              <span className="text-xs text-base/60">Popular:</span>
+              <span className="text-xs text-banner-muted">Popular:</span>
               {POPULAR_SEARCH_TERMS.map((term) => (
                 <button
                   key={term}
                   type="button"
                   onClick={() => goToSearch(term)}
-                  className="cursor-pointer rounded-full border border-base/15 bg-base/5 px-3 py-1.5 text-xs text-base/80 transition-colors hover:border-accent hover:bg-accent/15 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+                  className="cursor-pointer rounded-full border border-banner-ink/15 bg-banner-ink/5 px-3 py-1.5 text-xs text-banner-ink transition-colors hover:border-accent hover:bg-accent/15 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
                 >
                   {term}
                 </button>
               ))}
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs text-base/60">
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs text-banner-muted">
               <span className="inline-flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-accent" />
                 Verified by librarians
@@ -114,7 +114,7 @@ export function HeroSection() {
                 className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/25 blur-3xl sm:h-72 sm:w-72"
               />
 
-              <div className="absolute left-[3%] top-[52px] h-[220px] w-[136px] -rotate-6 overflow-hidden rounded-xl border border-base/20 bg-ink shadow-2xl sm:left-[2%] sm:top-[62px] sm:h-[280px] sm:w-[175px]">
+              <div className="absolute left-[3%] top-[52px] h-[220px] w-[136px] -rotate-6 overflow-hidden rounded-xl border border-banner-ink/20 bg-banner shadow-2xl sm:left-[2%] sm:top-[62px] sm:h-[280px] sm:w-[175px]">
                 <Image
                   src={COVERS.pragmatic}
                   alt="Stack of programming books"
@@ -124,7 +124,7 @@ export function HeroSection() {
                 />
               </div>
 
-              <div className="absolute left-1/2 top-[26px] z-10 h-[250px] w-[158px] -translate-x-1/2 rotate-2 overflow-hidden rounded-2xl border border-accent/50 bg-ink shadow-2xl sm:top-[32px] sm:h-[320px] sm:w-[200px]">
+              <div className="absolute left-1/2 top-[26px] z-10 h-[250px] w-[158px] -translate-x-1/2 rotate-2 overflow-hidden rounded-2xl border border-accent/50 bg-banner shadow-2xl sm:top-[32px] sm:h-[320px] sm:w-[200px]">
                 <Image
                   src={COVERS.cleanCode}
                   alt="Clean Code reading edition"
@@ -134,7 +134,7 @@ export function HeroSection() {
                 />
               </div>
 
-              <div className="absolute right-[3%] top-[66px] h-[210px] w-[132px] rotate-6 overflow-hidden rounded-xl border border-base/20 bg-ink shadow-2xl sm:right-[2%] sm:top-[78px] sm:h-[268px] sm:w-[170px]">
+              <div className="absolute right-[3%] top-[66px] h-[210px] w-[132px] rotate-6 overflow-hidden rounded-xl border border-banner-ink/20 bg-banner shadow-2xl sm:right-[2%] sm:top-[78px] sm:h-[268px] sm:w-[170px]">
                 <Image
                   src={COVERS.sapiens}
                   alt="History and civilisation edition"
@@ -144,25 +144,25 @@ export function HeroSection() {
                 />
               </div>
 
-              <div className="absolute left-0 top-4 z-20 flex items-center gap-2.5 rounded-full border border-accent/30 bg-ink-light/90 px-3 py-2 shadow-lg backdrop-blur sm:left-2 sm:top-8">
+              <div className="absolute left-0 top-4 z-20 flex items-center gap-2.5 rounded-full border border-accent/30 bg-banner-surface/90 px-3 py-2 shadow-lg backdrop-blur sm:left-2 sm:top-8">
                 <Library className="h-4 w-4 shrink-0 text-accent" />
                 <div>
-                  <p className="text-[10px] font-semibold text-base/95">
+                  <p className="text-[10px] font-semibold text-banner-ink">
                     124+ catalogued volumes
                   </p>
-                  <p className="text-[9px] text-base/60">
+                  <p className="text-[9px] text-banner-muted">
                     Ready this semester
                   </p>
                 </div>
               </div>
 
-              <div className="absolute bottom-5 right-0 z-20 flex items-center gap-2.5 rounded-full border border-base/15 bg-ink-light/90 px-3 py-2 shadow-lg backdrop-blur sm:bottom-8">
+              <div className="absolute bottom-5 right-0 z-20 flex items-center gap-2.5 rounded-full border border-banner-ink/15 bg-banner-surface/90 px-3 py-2 shadow-lg backdrop-blur sm:bottom-8">
                 <Sparkles className="h-4 w-4 shrink-0 text-accent" />
                 <div>
-                  <p className="text-[10px] font-semibold text-base/95">
+                  <p className="text-[10px] font-semibold text-banner-ink">
                     Instant digital request
                   </p>
-                  <p className="text-[9px] text-base/60">
+                  <p className="text-[9px] text-banner-muted">
                     Approved at the desk
                   </p>
                 </div>

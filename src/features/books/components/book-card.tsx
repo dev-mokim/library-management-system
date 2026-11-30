@@ -14,10 +14,10 @@ interface BookCardProps {
 }
 
 const FALLBACK_TONES = [
-  { cover: "bg-primary", title: "text-base/95", meta: "text-accent" },
-  { cover: "bg-ink", title: "text-base/95", meta: "text-accent" },
-  { cover: "bg-accent", title: "text-ink", meta: "text-ink/80" },
-  { cover: "bg-base-surface", title: "text-ink", meta: "text-primary" },
+  { cover: "bg-primary", title: "text-on-primary/95", meta: "text-on-primary/80" },
+  { cover: "bg-banner", title: "text-banner-ink", meta: "text-accent" },
+  { cover: "bg-accent", title: "text-on-accent", meta: "text-on-accent/80" },
+  { cover: "bg-base-surface", title: "text-ink", meta: "text-primary-text" },
 ];
 
 export function BookCard({ book, index = 0 }: BookCardProps) {
@@ -73,19 +73,19 @@ export function BookCard({ book, index = 0 }: BookCardProps) {
         )}
 
         <div className="absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-2 p-3">
-          <span className="max-w-[65%] truncate rounded-full bg-ink/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-base/95 backdrop-blur-sm">
+          <span className="max-w-[65%] truncate rounded-full bg-banner/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-banner-ink backdrop-blur-sm">
             {book.category.name}
           </span>
-          <span className="shrink-0 rounded-md border border-base/20 bg-ink/60 px-2 py-1 font-mono text-[10px] text-base/90 backdrop-blur-sm">
+          <span className="shrink-0 rounded-md border border-banner-ink/20 bg-banner/60 px-2 py-1 font-mono text-[10px] text-banner-ink backdrop-blur-sm">
             {book.shelfNumber}
           </span>
         </div>
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink/60 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-banner/60 to-transparent" />
       </div>
 
       <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <h3 className="font-serif text-lg font-bold leading-snug text-ink transition-colors group-hover:text-primary line-clamp-2">
+        <h3 className="font-serif text-lg font-bold leading-snug text-ink transition-colors group-hover:text-primary-text line-clamp-2">
           {book.title}
         </h3>
         <p className="mt-1.5 text-xs text-ink-muted line-clamp-1">
@@ -99,7 +99,7 @@ export function BookCard({ book, index = 0 }: BookCardProps) {
               variant={isAvailable ? "available" : "outline"}
               className="px-2.5 py-1 text-[10px]"
             />
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary opacity-100 transition-all duration-300 group-hover:translate-x-0.5 sm:opacity-0 sm:group-hover:opacity-100">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary-text opacity-100 transition-all duration-300 group-hover:translate-x-0.5 sm:opacity-0 sm:group-hover:opacity-100">
               View Details <ArrowRight className="h-3.5 w-3.5" />
             </span>
           </div>

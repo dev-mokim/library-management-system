@@ -38,7 +38,7 @@ export function FormField({
       </label>
       {typeof children === "function" ? children(controlProps) : children}
       {error ? (
-        <p className={cn("mt-1 text-xs text-primary", errorClassName)}>{error}</p>
+        <p className={cn("mt-1 text-xs text-primary-text", errorClassName)}>{error}</p>
       ) : null}
     </div>
   );

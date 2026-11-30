@@ -2,6 +2,7 @@
 
 import AOS from "aos";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ThemeProvider } from "next-themes";
 import { usePathname } from "next/navigation";
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { User, UserRole } from "@/types";
@@ -54,11 +55,19 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   const logout = () => setUser(null);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <AuthContext.Provider value={{ user, loginAsRole, logout }}>
-        {children}
-      </AuthContext.Provider>
-    </QueryClientProvider>
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="light"
+      enableSystem={false}
+      themes={["light", "dark"]}
+      storageKey="libraryhub-theme"
+    >
+      <QueryClientProvider client={queryClient}>
+        <AuthContext.Provider value={{ user, loginAsRole, logout }}>
+          {children}
+        </AuthContext.Provider>
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 }
 

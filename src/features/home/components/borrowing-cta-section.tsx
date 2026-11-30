@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 export function BorrowingCtaSection() {
   return (
-    <ScrollReveal className="relative mt-10 overflow-hidden rounded-3xl bg-ink px-6 py-10 sm:px-10 sm:py-12">
+    <ScrollReveal className="relative mt-10 overflow-hidden rounded-3xl bg-banner px-6 py-10 sm:px-10 sm:py-12">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-primary/30 blur-3xl"
@@ -21,10 +21,10 @@ export function BorrowingCtaSection() {
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
             Ready when you are
           </p>
-          <h2 className="mt-3 font-serif text-2xl font-bold leading-tight text-base/100 sm:text-3xl">
+          <h2 className="mt-3 font-serif text-2xl font-bold leading-tight text-banner-ink sm:text-3xl">
             Your next great read is one click away.
           </h2>
-          <p className="mt-2 max-w-xl text-sm text-base/65">
+          <p className="mt-2 max-w-xl text-sm text-banner-muted">
             Create your library account or browse the full catalog to
             request your next edition today.
           </p>

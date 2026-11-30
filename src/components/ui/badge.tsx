@@ -7,10 +7,10 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        available: "bg-primary-soft text-primary border border-primary/20",
+        available: "bg-primary-soft text-primary-text border border-primary/20",
         accent: "bg-accent-soft text-ink border border-accent",
         outline: "bg-base text-ink-muted border border-ink/25",
-        solidInk: "bg-ink text-base",
+        solidInk: "bg-banner text-banner-ink",
       },
     },
     defaultVariants: {

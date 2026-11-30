@@ -107,7 +107,7 @@ export function ReadingTracksSection() {
     <section className="bg-base-surface py-14 sm:px-6 lg:px-8">
       <div data-aos="fade-up" className="mx-auto w-full max-w-7xl px-4">
         <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent-soft px-3 py-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-ink">
-          <BookOpen className="h-3.5 w-3.5 text-primary" />
+          <BookOpen className="h-3.5 w-3.5 text-primary-text" />
           Guided learning paths
         </span>
         <h2 className="mt-4 max-w-3xl font-serif text-3xl font-bold leading-tight text-ink sm:text-4xl">
@@ -136,7 +136,7 @@ export function ReadingTracksSection() {
                 className={cn(
                   "cursor-pointer rounded-full border px-4 py-2 font-sans text-xs font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 sm:text-sm",
                   isActive
-                    ? "border-primary bg-primary text-base/100 shadow-sm"
+                    ? "border-primary bg-primary text-on-primary shadow-sm"
                     : "border-base-border bg-base text-ink hover:border-primary/40 hover:bg-primary-soft/50"
                 )}
               >
@@ -201,7 +201,7 @@ export function ReadingTracksSection() {
                     className={cn(
                       "rounded-full px-2.5 py-1 font-sans text-[10px] font-semibold",
                       isAvailable
-                        ? "bg-primary-soft text-primary"
+                        ? "bg-primary-soft text-primary-text"
                         : "bg-base-muted text-ink-muted"
                     )}
                   >
@@ -211,7 +211,7 @@ export function ReadingTracksSection() {
                   </span>
                   <Link
                     href={`/books/${book._id}`}
-                    className="group inline-flex cursor-pointer items-center gap-1 font-sans text-xs font-semibold text-primary transition-all duration-300 hover:gap-1.5 hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="group inline-flex cursor-pointer items-center gap-1 font-sans text-xs font-semibold text-primary-text transition-all duration-300 hover:gap-1.5 hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     Open Book
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />

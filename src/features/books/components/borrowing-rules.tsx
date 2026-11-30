@@ -15,15 +15,15 @@ export function BorrowingRules() {
       </div>
       <ul className="mt-4 grid grid-cols-1 gap-4 text-xs leading-relaxed text-ink-muted sm:grid-cols-3">
         <li className="flex gap-2.5">
-          <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-primary-text" />
           <span>Standard loan period is 14 days from the issue date.</span>
         </li>
         <li className="flex gap-2.5">
-          <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-primary-text" />
           <span>Late returns are charged at BDT 10/day per book.</span>
         </li>
         <li className="flex gap-2.5">
-          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary-text" />
           <span>Collect your copy at the desk with student ID verification.</span>
         </li>
       </ul>

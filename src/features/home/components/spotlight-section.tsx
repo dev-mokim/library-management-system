@@ -16,7 +16,7 @@ export function SpotlightSection({ featuredBook }: SpotlightSectionProps) {
   return (
     <ScrollReveal className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 overflow-hidden rounded-3xl border border-base-border bg-base-surface lg:grid-cols-12">
-        <div className="group relative min-h-[320px] overflow-hidden bg-ink sm:min-h-[380px] lg:col-span-5 lg:min-h-full">
+        <div className="group relative min-h-[320px] overflow-hidden bg-banner sm:min-h-[380px] lg:col-span-5 lg:min-h-full">
           <Image
             src={featuredBook.coverUrl ?? COVERS.cleanCode}
             alt={`Cover of ${featuredBook.title}`}
@@ -26,14 +26,14 @@ export function SpotlightSection({ featuredBook }: SpotlightSectionProps) {
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-banner/80 via-banner/20 to-transparent"
           />
           <div className="absolute bottom-5 left-5 z-10 flex flex-col items-start gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-ink/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent backdrop-blur-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-banner/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent backdrop-blur-sm">
               <Sparkles className="h-3.5 w-3.5" />
               Editor&apos;s pick
             </span>
-            <span className="rounded-full border border-base/20 bg-ink/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-base/80 backdrop-blur-sm">
+            <span className="rounded-full border border-banner-ink/20 bg-banner/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-banner-ink backdrop-blur-sm">
               Shelf {featuredBook.shelfNumber} · {featuredBook.category.name}
             </span>
           </div>
@@ -41,7 +41,7 @@ export function SpotlightSection({ featuredBook }: SpotlightSectionProps) {
 
         <div className="flex min-h-[320px] flex-col justify-between p-7 sm:min-h-[380px] sm:p-10 lg:col-span-7 lg:p-12">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-primary">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-primary-text">
               Featured edition <span className="mx-1 text-ink-muted">•</span>{" "}
               {featuredBook.category.name}
             </p>

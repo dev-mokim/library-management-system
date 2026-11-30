@@ -110,7 +110,7 @@ export function LoginForm() {
 
       <p className="mt-6 text-center text-sm text-ink-muted">
         New student?{" "}
-        <Link href="/register" className="font-semibold text-primary hover:underline">
+        <Link href="/register" className="font-semibold text-primary-text hover:underline">
           Create an account
         </Link>
       </p>

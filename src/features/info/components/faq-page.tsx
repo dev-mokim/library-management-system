@@ -35,7 +35,7 @@ export function FaqPage() {
       <section
         data-aos="fade-up"
         data-aos-delay={0}
-        className="relative isolate overflow-hidden bg-ink text-base/95"
+        className="relative isolate overflow-hidden bg-banner text-banner-ink"
       >
         <div
           aria-hidden
@@ -54,22 +54,22 @@ export function FaqPage() {
             </p>
           </div>
 
-          <h1 className="mt-5 font-serif text-4xl font-bold leading-[1.1] text-base/100 sm:text-5xl">
+          <h1 className="mt-5 font-serif text-4xl font-bold leading-[1.1] text-banner-ink sm:text-5xl">
             Frequently Asked Questions
           </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-base/70 sm:text-[1rem]">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-banner-muted sm:text-[1rem]">
             Quick answers about borrowing limits, due dates, fines, and desk
             verification — written for LibraryHub students.
           </p>
 
           <div className="relative mt-7 max-w-2xl">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-base/60" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-banner-muted" />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search questions, rules, or keywords..."
               aria-label="Search frequently asked questions"
-              className="h-12 cursor-pointer border-base/20 bg-base/10 pl-11 text-sm text-base/100 placeholder:text-base/55 focus-visible:ring-accent/40"
+              className="h-12 cursor-pointer border-banner-ink/20 bg-banner-ink/10 pl-11 text-sm text-banner-ink placeholder:text-banner-ink focus-visible:ring-accent/40"
             />
           </div>
         </div>
@@ -87,7 +87,7 @@ export function FaqPage() {
                 className={cn(
                   "cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                   isActive
-                    ? "border-primary bg-primary text-base/100 shadow-md shadow-primary/20"
+                    ? "border-primary bg-primary text-on-primary shadow-md shadow-primary/20"
                     : "border-base-border bg-base-surface text-ink hover:border-primary/40 hover:bg-primary-soft/60"
                 )}
               >
@@ -141,8 +141,8 @@ export function FaqPage() {
                         className={cn(
                           "flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300",
                           isOpen
-                            ? "rotate-180 bg-primary text-base/100"
-                            : "bg-primary-soft text-primary"
+                            ? "rotate-180 bg-primary text-on-primary"
+                            : "bg-primary-soft text-primary-text"
                         )}
                       >
                         <ChevronDown className="h-4 w-4" />
@@ -200,7 +200,7 @@ export function FaqPage() {
         <div
           data-aos="fade-up"
           data-aos-delay={200}
-          className="relative overflow-hidden rounded-3xl bg-ink px-6 py-10 text-base/95 sm:px-10 sm:py-12"
+          className="relative overflow-hidden rounded-3xl bg-banner px-6 py-10 text-banner-ink sm:px-10 sm:py-12"
         >
           <div
             aria-hidden
@@ -219,10 +219,10 @@ export function FaqPage() {
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
                   Still have questions?
                 </p>
-                <h2 className="mt-2 font-serif text-2xl font-bold leading-tight text-base/100">
+                <h2 className="mt-2 font-serif text-2xl font-bold leading-tight text-banner-ink">
                   Visit the Central Library Desk
                 </h2>
-                <p className="mt-2 max-w-xl text-sm text-base/65">
+                <p className="mt-2 max-w-xl text-sm text-banner-muted">
                   Our librarians can verify your account, explain a fine, or
                   help you find the right edition on the shelf.
                 </p>

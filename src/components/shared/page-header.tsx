@@ -37,7 +37,7 @@ export function PageHeader({
     <div data-aos="fade-up" data-aos-delay={delay} className={className}>
       <div>
         {eyebrow ? (
-          <p className={cn("text-xs font-semibold uppercase tracking-[0.18em] text-primary", eyebrowClassName)}>
+          <p className={cn("text-xs font-semibold uppercase tracking-[0.18em] text-primary-text", eyebrowClassName)}>
             {eyebrow}
           </p>
         ) : null}

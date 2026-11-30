@@ -20,7 +20,7 @@ export function BookBreadcrumbs({ categoryName, title }: BookBreadcrumbsProps) {
           <li>
             <Link
               href="/books"
-              className="inline-flex cursor-pointer items-center rounded-md px-1 py-0.5 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="inline-flex cursor-pointer items-center rounded-md px-1 py-0.5 transition-colors hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               Books
             </Link>
@@ -40,7 +40,7 @@ export function BookBreadcrumbs({ categoryName, title }: BookBreadcrumbsProps) {
 
       <Link
         href="/books"
-        className="inline-flex cursor-pointer items-center gap-2 self-start text-sm font-semibold text-primary transition-all duration-300 hover:-translate-x-0.5 hover:text-primary-hover active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="inline-flex cursor-pointer items-center gap-2 self-start text-sm font-semibold text-primary-text transition-all duration-300 hover:-translate-x-0.5 hover:text-primary-hover active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         <ArrowLeft className="h-4 w-4" /> Back to Catalog
       </Link>

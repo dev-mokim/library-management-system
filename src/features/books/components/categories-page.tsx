@@ -34,16 +34,16 @@ export function CategoriesPage() {
               <div>
                 <div className="flex items-center justify-between">
                   <StatusBadge status={`${cat.bookCount} Books`} variant="available" />
-                  <ArrowUpRight className="h-4 w-4 text-ink-muted group-hover:text-primary" />
+                  <ArrowUpRight className="h-4 w-4 text-ink-muted group-hover:text-primary-text" />
                 </div>
-                <h2 className="mt-4 font-serif text-xl font-bold text-ink group-hover:text-primary">
+                <h2 className="mt-4 font-serif text-xl font-bold text-ink group-hover:text-primary-text">
                   {cat.name}
                 </h2>
                 <p className="mt-2 text-sm text-ink-muted leading-relaxed">
                   {cat.description}
                 </p>
               </div>
-              <span className="mt-6 text-xs font-semibold uppercase tracking-wider text-primary">
+              <span className="mt-6 text-xs font-semibold uppercase tracking-wider text-primary-text">
                 Explore shelf &rarr;
               </span>
             </Link>

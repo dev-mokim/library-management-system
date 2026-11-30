@@ -33,7 +33,7 @@ export function PopularBooksSection({ books }: PopularBooksSectionProps) {
         </div>
         <Link
           href="/books"
-          className="inline-flex cursor-pointer items-center gap-1.5 self-start text-sm font-semibold text-primary transition-colors hover:text-primary-hover"
+          className="inline-flex cursor-pointer items-center gap-1.5 self-start text-sm font-semibold text-primary-text transition-colors hover:text-primary-hover"
         >
           See all books <ArrowRight className="h-4 w-4" />
         </Link>
@@ -71,7 +71,7 @@ export function PopularBooksSection({ books }: PopularBooksSectionProps) {
                         0{index + 1}
                       </span>
                     </div>
-                    <h3 className="mt-2 line-clamp-2 font-serif text-[1rem] font-bold leading-snug text-ink transition-colors group-hover:text-primary">
+                    <h3 className="mt-2 line-clamp-2 font-serif text-[1rem] font-bold leading-snug text-ink transition-colors group-hover:text-primary-text">
                       {book.title}
                     </h3>
                     <p className="mt-1 line-clamp-1 text-xs text-ink-muted">
@@ -79,7 +79,7 @@ export function PopularBooksSection({ books }: PopularBooksSectionProps) {
                     </p>
                   </div>
 
-                  <span className="mt-auto inline-flex items-center gap-1 pt-3 text-[11px] font-semibold text-primary">
+                  <span className="mt-auto inline-flex items-center gap-1 pt-3 text-[11px] font-semibold text-primary-text">
                     Quick view <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </div>

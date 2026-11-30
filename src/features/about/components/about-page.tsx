@@ -70,7 +70,7 @@ const PILLARS = [
       "See real copy counts and shelf codes before you walk to the library.",
     tag: "Search smarter",
     icon: Search,
-    tone: "bg-primary-soft text-primary",
+    tone: "bg-primary-soft text-primary-text",
   },
   {
     index: "02",
@@ -88,7 +88,7 @@ const PILLARS = [
       "Due dates and BDT 10/day charges are calculated automatically, not argued over.",
     tag: "No guesswork",
     icon: ShieldCheck,
-    tone: "bg-primary-soft text-primary",
+    tone: "bg-primary-soft text-primary-text",
   },
   {
     index: "04",
@@ -140,7 +140,7 @@ const IMPACT_ITEMS = [
 export function AboutPage() {
   return (
     <div className="flex min-w-0 flex-col overflow-hidden">
-      <section className="relative isolate overflow-hidden bg-ink text-base/95">
+      <section className="relative isolate overflow-hidden bg-banner text-banner-ink">
         <div
           aria-hidden
           className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/30 blur-3xl"
@@ -160,10 +160,10 @@ export function AboutPage() {
                 </span>
               </span>
 
-              <h1 className="mt-5 max-w-3xl font-serif text-4xl font-bold leading-[1.1] text-base/100 sm:text-5xl lg:text-6xl">
+              <h1 className="mt-5 max-w-3xl font-serif text-4xl font-bold leading-[1.1] text-banner-ink sm:text-5xl lg:text-6xl">
                 A smarter library desk, built for serious campus reading.
               </h1>
-              <p className="mt-5 max-w-2xl font-sans text-sm leading-relaxed text-base/70 sm:text-[1rem]">
+              <p className="mt-5 max-w-2xl font-sans text-sm leading-relaxed text-banner-muted sm:text-[1rem]">
                 LibraryHub connects a live catalog, role-based requests, and
                 transparent due dates so every student can find a book, reserve
                 it, and collect it without guesswork.
@@ -199,13 +199,13 @@ export function AboutPage() {
               data-aos-delay={100}
               className="min-w-0 lg:col-span-5"
             >
-              <div className="rounded-2xl border border-base/15 bg-ink-light/70 p-5 backdrop-blur-sm">
-                <div className="flex items-center justify-between gap-3 border-b border-base/15 pb-4">
+              <div className="rounded-2xl border border-banner-ink/15 bg-banner-surface/70 p-5 backdrop-blur-sm">
+                <div className="flex items-center justify-between gap-3 border-b border-banner-ink/15 pb-4">
                   <div className="min-w-0">
-                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">
+                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-banner-muted">
                       Campus identity
                     </p>
-                    <p className="mt-1 truncate font-serif text-lg font-bold text-base/100">
+                    <p className="mt-1 truncate font-serif text-lg font-bold text-banner-ink">
                       Central Library, DGP
                     </p>
                   </div>
@@ -220,16 +220,16 @@ export function AboutPage() {
                     return (
                       <div
                         key={metric.label}
-                        className="flex h-full min-h-[6.5rem] flex-col justify-between rounded-xl border border-base/10 bg-base/5 p-3.5"
+                        className="flex h-full min-h-[6.5rem] flex-col justify-between rounded-xl border border-banner-ink/10 bg-banner-ink/5 p-3.5"
                       >
-                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-base/10 text-accent">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-banner-ink/10 text-accent">
                           <Icon className="h-3.5 w-3.5" />
                         </span>
                         <div className="min-w-0">
-                          <p className="font-serif text-xl font-bold leading-tight text-base/100">
+                          <p className="font-serif text-xl font-bold leading-tight text-banner-ink">
                             {metric.value}
                           </p>
-                          <p className="mt-1 font-sans text-[10px] leading-snug text-base/60">
+                          <p className="mt-1 font-sans text-[10px] leading-snug text-banner-muted">
                             {metric.label}
                           </p>
                         </div>
@@ -251,7 +251,7 @@ export function AboutPage() {
           >
             <div className="space-y-5">
               <div>
-                <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+                <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-text">
                   Our mission
                 </p>
                 <h2 className="mt-3 font-serif text-2xl font-bold leading-tight text-ink sm:text-3xl">
@@ -276,20 +276,20 @@ export function AboutPage() {
                   </ul>
                 </div>
                 <div className="rounded-xl border border-primary/20 bg-primary-soft/60 p-4">
-                  <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
+                  <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-text">
                     Now · LibraryHub
                   </p>
                   <ul className="mt-3 space-y-2 font-sans text-xs leading-relaxed text-ink">
                     <li className="flex gap-2">
-                      <Check className="mt-0.5 h-3 w-3 shrink-0 text-primary" />
+                      <Check className="mt-0.5 h-3 w-3 shrink-0 text-primary-text" />
                       One searchable live catalog
                     </li>
                     <li className="flex gap-2">
-                      <Check className="mt-0.5 h-3 w-3 shrink-0 text-primary" />
+                      <Check className="mt-0.5 h-3 w-3 shrink-0 text-primary-text" />
                       Instant borrow request
                     </li>
                     <li className="flex gap-2">
-                      <Check className="mt-0.5 h-3 w-3 shrink-0 text-primary" />
+                      <Check className="mt-0.5 h-3 w-3 shrink-0 text-primary-text" />
                       Transparent due dates &amp; fines
                     </li>
                   </ul>
@@ -302,7 +302,7 @@ export function AboutPage() {
                     key={item.label}
                     className="rounded-xl border border-base-border bg-base px-3 py-3 text-center"
                   >
-                    <p className="font-serif text-lg font-bold text-primary">
+                    <p className="font-serif text-lg font-bold text-primary-text">
                       {item.value}
                     </p>
                     <p className="mt-1 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
@@ -327,7 +327,7 @@ export function AboutPage() {
             <div>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+                  <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-text">
                     Digital workflow
                   </p>
                   <h2 className="mt-3 font-serif text-2xl font-bold leading-tight text-ink sm:text-3xl">
@@ -348,7 +348,7 @@ export function AboutPage() {
                         className="absolute -bottom-3 left-[1.125rem] top-9 w-px bg-base-border"
                       />
                     )}
-                    <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-primary-soft font-sans text-[11px] font-bold tabular-nums text-primary">
+                    <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-primary-soft font-sans text-[11px] font-bold tabular-nums text-primary-text">
                       0{index + 1}
                     </span>
                     <div className="min-w-0 flex-1 rounded-xl border border-base-border bg-base p-3.5 transition-all duration-300 hover:border-primary/40">
@@ -378,7 +378,7 @@ export function AboutPage() {
           className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
         >
           <div className="min-w-0">
-            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-text">
               Core pillars
             </p>
             <h2 className="mt-2 font-serif text-2xl font-bold text-ink sm:text-3xl">
@@ -423,7 +423,7 @@ export function AboutPage() {
                       {pillar.description}
                     </p>
                   </div>
-                  <div className="mt-auto border-t border-base-border/70 pt-4 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
+                  <div className="mt-auto border-t border-base-border/70 pt-4 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-text">
                     {pillar.tag}
                   </div>
                 </article>
@@ -439,7 +439,7 @@ export function AboutPage() {
           className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
         >
           <div className="min-w-0">
-            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-text">
               Campus snapshot
             </p>
             <h2 className="mt-2 font-serif text-2xl font-bold text-ink sm:text-3xl">
@@ -458,11 +458,11 @@ export function AboutPage() {
           >
             <div>
               <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary-text">
                   <Clock3 className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
-                  <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+                  <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-text">
                     Library desk &amp; location
                   </p>
                   <h3 className="mt-1 font-serif text-xl font-bold text-ink sm:text-2xl">
@@ -480,7 +480,7 @@ export function AboutPage() {
                       className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
                     >
                       <span className="flex min-w-0 items-center gap-2 font-sans text-xs font-semibold text-ink">
-                        <Icon className="h-3.5 w-3.5 shrink-0 text-primary" />
+                        <Icon className="h-3.5 w-3.5 shrink-0 text-primary-text" />
                         {row.label}
                       </span>
                       <span className="font-sans text-xs leading-relaxed text-ink-muted sm:text-right">
@@ -505,11 +505,11 @@ export function AboutPage() {
           >
             <div>
               <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary-text">
                   <ShieldCheck className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
-                  <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+                  <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-text">
                     Quick student rules
                   </p>
                   <h3 className="mt-1 font-serif text-xl font-bold text-ink sm:text-2xl">
@@ -521,7 +521,7 @@ export function AboutPage() {
               <ul className="mt-6 space-y-3">
                 {BORROW_RULES.map((rule) => (
                   <li key={rule} className="flex gap-3 font-sans text-sm text-ink">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-text">
                       <Check className="h-3 w-3" />
                     </span>
                     <span>{rule}</span>
@@ -532,7 +532,7 @@ export function AboutPage() {
 
             <Link
               href="/student"
-              className="group mt-7 inline-flex w-fit cursor-pointer items-center gap-1.5 font-sans text-sm font-semibold text-primary transition-all duration-300 hover:gap-2 hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="group mt-7 inline-flex w-fit cursor-pointer items-center gap-1.5 font-sans text-sm font-semibold text-primary-text transition-all duration-300 hover:gap-2 hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               Go to Student Portal
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -543,17 +543,17 @@ export function AboutPage() {
         <div
           data-aos="fade-up"
           data-aos-delay={100}
-          className="mt-6 rounded-2xl bg-ink p-8 text-base/95 sm:p-10"
+          className="mt-6 rounded-2xl bg-banner p-8 text-banner-ink sm:p-10"
         >
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="min-w-0">
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
                 Start reading today
               </p>
-              <h2 className="mt-2 font-serif text-2xl font-bold leading-tight text-base/100 sm:text-3xl">
+              <h2 className="mt-2 font-serif text-2xl font-bold leading-tight text-banner-ink sm:text-3xl">
                 Your next edition is already on the shelf.
               </h2>
-              <p className="mt-2 max-w-xl font-sans text-sm leading-relaxed text-base/65">
+              <p className="mt-2 max-w-xl font-sans text-sm leading-relaxed text-banner-muted">
                 Browse the catalog, check live availability, and place a request
                 in minutes.
               </p>

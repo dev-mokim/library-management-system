@@ -33,7 +33,7 @@ export function BookMetaGrid({ book }: BookMetaGridProps) {
           className="rounded-xl border border-base-border bg-base-surface p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm"
         >
           <div className="flex items-center gap-2">
-            <item.icon className="h-4 w-4 shrink-0 text-primary" />
+            <item.icon className="h-4 w-4 shrink-0 text-primary-text" />
             <dt className="truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
               {item.label}
             </dt>

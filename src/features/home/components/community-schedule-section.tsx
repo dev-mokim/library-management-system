@@ -69,11 +69,11 @@ export function CommunityScheduleSection() {
               <div className="flex items-start justify-between gap-3">
                 <span
                   aria-hidden="true"
-                  className="font-serif text-5xl leading-none text-accent"
+                  className="font-serif text-5xl leading-none text-accent-hover"
                 >
                   &ldquo;
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-text">
                   <Check className="h-3 w-3" />
                   Verified Reader
                 </span>
@@ -90,7 +90,7 @@ export function CommunityScheduleSection() {
               </div>
 
               <footer className="mt-auto flex items-center gap-3 border-t border-base-border pt-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft font-serif font-bold text-primary">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft font-serif font-bold text-primary-text">
                   {review.initials}
                 </span>
                 <div className="min-w-0">
@@ -110,7 +110,7 @@ export function CommunityScheduleSection() {
       <div
         data-aos="fade-up"
         data-aos-delay={100}
-        className="mx-auto mt-8 grid w-full max-w-7xl grid-cols-1 gap-6 rounded-2xl bg-ink p-6 text-base/95 sm:p-8 md:grid-cols-3"
+        className="mx-auto mt-8 grid w-full max-w-7xl grid-cols-1 gap-6 rounded-2xl bg-banner p-6 text-banner-ink sm:p-8 md:grid-cols-3"
       >
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-accent">
@@ -119,40 +119,40 @@ export function CommunityScheduleSection() {
               Circulation desk hours
             </p>
           </div>
-          <p className="mt-3 font-serif text-xl font-bold text-base/100 sm:text-2xl">
+          <p className="mt-3 font-serif text-xl font-bold text-banner-ink sm:text-2xl">
             Sunday – Thursday
           </p>
-          <p className="mt-1 font-sans text-sm text-base/75">09:00 AM – 04:00 PM</p>
-          <p className="mt-2 font-sans text-xs text-base/60">
+          <p className="mt-1 font-sans text-sm text-banner-muted">09:00 AM – 04:00 PM</p>
+          <p className="mt-2 font-sans text-xs text-banner-muted">
             Closed Friday &amp; Saturday
           </p>
         </div>
 
-        <div className="min-w-0 md:border-l md:border-base/15 md:pl-6">
+        <div className="min-w-0 md:border-l md:border-banner-ink/15 md:pl-6">
           <div className="flex items-center gap-2 text-accent">
             <MapPin className="h-4 w-4" />
             <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em]">
               Pickup &amp; return rule
             </p>
           </div>
-          <p className="mt-3 font-serif text-lg leading-snug text-base/100 sm:text-xl">
+          <p className="mt-3 font-serif text-lg leading-snug text-banner-ink sm:text-xl">
             Approved requests held for{" "}
             <span className="font-bold text-accent">48 hours</span> at Central
             Library Counter 01.
           </p>
-          <p className="mt-2 font-sans text-xs text-base/60">
+          <p className="mt-2 font-sans text-xs text-banner-muted">
             Return at the same counter before closing.
           </p>
         </div>
 
-        <div className="min-w-0 md:border-l md:border-base/15 md:pl-6">
+        <div className="min-w-0 md:border-l md:border-banner-ink/15 md:pl-6">
           <div className="flex items-center gap-2 text-accent">
             <ArrowRight className="h-4 w-4" />
             <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em]">
               Quick action
             </p>
           </div>
-          <p className="mt-3 font-serif text-lg leading-snug text-base/100 sm:text-xl">
+          <p className="mt-3 font-serif text-lg leading-snug text-banner-ink sm:text-xl">
             Ready for your next borrow?
           </p>
           <Button

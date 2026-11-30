@@ -46,7 +46,7 @@ export function DashboardShell({
                     href={link.href}
                     className={`whitespace-nowrap rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${
                       active
-                        ? "bg-primary text-base"
+                        ? "bg-primary text-on-primary"
                         : "text-ink-muted hover:bg-primary-soft/60 hover:text-ink"
                     }`}
                   >

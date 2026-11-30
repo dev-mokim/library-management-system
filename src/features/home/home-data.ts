@@ -72,7 +72,7 @@ export const HOW_IT_WORKS = [
     description:
       "Filter by title, author, ISBN, or shelf availability and place a digital borrow request in one click.",
     icon: Search,
-    tone: "bg-primary-soft text-primary",
+    tone: "bg-primary-soft text-primary-text",
   },
   {
     step: "02",
@@ -88,7 +88,7 @@ export const HOW_IT_WORKS = [
     description:
       "Receive due-date reminders and view exact late-return calculations directly from your student dashboard.",
     icon: Clock,
-    tone: "bg-primary-soft text-primary",
+    tone: "bg-primary-soft text-primary-text",
   },
 ];
 
@@ -125,7 +125,7 @@ export function categoryButtonClass(active: boolean) {
   return cn(
     "rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 sm:px-5 sm:text-sm",
     active
-      ? "border-primary bg-primary text-base/100 shadow-md shadow-primary/20"
+      ? "border-primary bg-primary text-on-primary shadow-md shadow-primary/20"
       : "border-base-border bg-base text-ink hover:border-accent hover:bg-accent-soft"
   );
 }

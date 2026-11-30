@@ -17,7 +17,7 @@ export function BookNotFound() {
         data-aos-delay={100}
         className="mx-auto max-w-xl rounded-3xl border border-base-border bg-base-surface p-8 text-center shadow-lg sm:p-10"
       >
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary-text">
           <BookOpen className="h-5 w-5" />
         </div>
         <PageHeader

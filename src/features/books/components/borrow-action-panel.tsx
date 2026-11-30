@@ -30,7 +30,7 @@ export function BorrowActionPanel({
     >
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-text">
             Borrow this edition
           </p>
           <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
@@ -59,7 +59,7 @@ export function BorrowActionPanel({
             className="w-full cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 active:scale-[0.99] sm:w-auto"
           >
             {copied ? (
-              <Check className="mr-2 h-4 w-4 text-primary" />
+              <Check className="mr-2 h-4 w-4 text-primary-text" />
             ) : (
               <Copy className="mr-2 h-4 w-4" />
             )}
@@ -71,7 +71,7 @@ export function BorrowActionPanel({
       {feedback && (
         <div
           role="status"
-          className="mt-5 flex items-start gap-3 rounded-xl border border-primary/20 bg-primary-soft px-4 py-3 text-sm font-medium text-primary transition-all duration-300 animate-in fade-in slide-in-from-top-2"
+          className="mt-5 flex items-start gap-3 rounded-xl border border-primary/20 bg-primary-soft px-4 py-3 text-sm font-medium text-primary-text transition-all duration-300 animate-in fade-in slide-in-from-top-2"
         >
           <Info className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{feedback}</span>

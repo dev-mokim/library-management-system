@@ -28,7 +28,7 @@ export function NewArrivalsSection({ books, isLoading }: NewArrivalsSectionProps
         </div>
         <Link
           href="/books"
-          className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-primary transition-colors hover:text-primary-hover"
+          className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-primary-text transition-colors hover:text-primary-hover"
         >
           View full catalog <ArrowRight className="h-4 w-4" />
         </Link>

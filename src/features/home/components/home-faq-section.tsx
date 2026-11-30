@@ -12,10 +12,10 @@ export function HomeFaqSection() {
   return (
     <ScrollReveal className="grid grid-cols-1 gap-6 lg:grid-cols-[0.9fr_1.1fr]">
       <div className="rounded-3xl border border-base-border bg-base-surface p-7 sm:p-9">
-        <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary-soft text-primary">
+        <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary-soft text-primary-text">
           <BookOpen className="h-5 w-5" />
         </div>
-        <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-primary">
+        <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-primary-text">
           Borrowing 101
         </p>
         <h2 className="mt-2 font-serif text-2xl font-bold leading-tight text-ink sm:text-3xl">
@@ -52,12 +52,12 @@ export function HomeFaqSection() {
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => setOpenFaq(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-4 px-2 py-4 text-left transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="flex w-full items-center justify-between gap-4 px-2 py-4 text-left transition-colors hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <span className="font-serif text-[1rem] font-semibold leading-snug text-ink">
                     {faq.question}
                   </span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-text">
                     <ChevronDown
                       className={cn(
                         "h-4 w-4 transition-transform duration-300",
